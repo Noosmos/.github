@@ -22,8 +22,11 @@ Contract** and **Fabric Agent Adapter** connect compatible agents and services. 
 currently captures notes on Quest, with remote Fabric surfaces planned; **Okolos** provides
 browser security from source, with no published installable release yet.
 
-Every product here is open source under AGPL-3.0. For use the AGPL doesn't cover, a commercial
-license is available at [passioncode.ai/business](https://passioncode.ai/business/). Released versions keep the license they shipped with:
+Every product here is open source under AGPL-3.0: free for a person's own projects and for open-source projects.
+Organizations pay through the Organization subscription (the team workspace, PassionCode Cloud, the agent architect
+and the brains, [plans](https://passioncode.ai/pricing/)) or a commercial license for white label and closed use
+([passioncode.ai/business](https://passioncode.ai/business/)). Terms, privacy and licenses:
+[legal](https://github.com/passioncode-ai/.github/blob/main/legal/README.md). Released versions keep the license they shipped with:
 releases made before the move to AGPL stay under MIT or PolyForm Noncommercial or Internal Use —
 MIT up to Switchboard 0.3.1-beta.1, Project Observatory 0.8.1 and Fabric Dashboards 0.1.0, PolyForm
 for Switchboard 0.4.0-beta.1, Project Observatory 0.8.2 to 0.9.1 and Fabric Dashboards 0.2.0 and

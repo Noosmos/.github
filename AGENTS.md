@@ -60,6 +60,12 @@ After merge, confirm anonymously that https://github.com/passioncode-ai serves t
   available — every product the profile lists, Fabric and Fabric Inbox included since their
   repositories became public on 2026-09-30; a private repository (Fabric Workspace, org-index) is
   never linked from the profile; MIT and PolyForm name only released versions.
+- [legal/](legal/README.md) is the one source of PassionCode.ai's license and service terms (Terms, Privacy,
+  Subscription, Cloud, Commercial license, Client license, Trademarks, open-source program; version 2026-11-23). The
+  website's `/legal/` and `/pricing/` pages summarize them and link here; every repository's `COMMERCIAL-LICENSE.md`
+  carries the same text, which links here. A change to the model starts in the knowledge base
+  [licensing](https://github.com/passioncode-ai/fabric-workspace/blob/main/knowledge/licensing.md), then this folder,
+  then the site and the repositories.
 - `CONTRIBUTING.md` is inherited by every repository: it links to the knowledge base for anything
   the knowledge base owns (rules, standard, names, licensing) instead of copying it. A change to
   this repository's role updates its row in org-index `repositories.json` in the same change.
