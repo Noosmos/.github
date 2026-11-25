@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import hashlib
 import json
 import os
 import re
@@ -140,6 +141,23 @@ def read_text(path: Path) -> str | None:
 # ------------------------------------------------------------------ ci
 
 
+LEDGER_FIXTURES = ".github/isolation/ledger-fixtures.sha256"
+
+
+def ledger_fixtures(root: Path) -> dict:
+    """Synthetic fixtures of the ledger schema a repository may commit (a contract's own tests), each allowed by the
+    SHA-256 of its exact text: `<sha256>  <path>` per line in .github/isolation/ledger-fixtures.sha256. A changed
+    file, or one not listed, is a finding again."""
+    f = root / LEDGER_FIXTURES
+    out = {}
+    if f.is_file():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            parts = line.split()
+            if len(parts) == 2 and len(parts[0]) == 64 and not line.startswith("#"):
+                out[parts[1]] = parts[0].lower()
+    return out
+
+
 def ci_findings(root: Path, canary_path: Path) -> list[dict]:
     canary = {"isolated": load_canary(canary_path)}
     pats = compile_markers(canary)
@@ -148,6 +166,7 @@ def ci_findings(root: Path, canary_path: Path) -> list[dict]:
     except ValueError:
         canary_rel = None
     findings = []
+    fixtures = ledger_fixtures(root)
     for rel in tracked_files(root):
         if rel == canary_rel:
             continue
@@ -176,6 +195,8 @@ def ci_findings(root: Path, canary_path: Path) -> list[dict]:
                 if sides:
                     findings.append({"check": "markers-file", "path": rel, "hits": len(sides)})
             elif schema.startswith(LEDGER_SCHEMAS):
+                if fixtures.get(rel) == hashlib.sha256(text.encode("utf-8")).hexdigest():
+                    continue  # a listed synthetic fixture of the schema itself, exact bytes only
                 findings.append({"check": "owner-ledger", "path": rel, "hits": 1})
     return findings
 
