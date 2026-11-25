@@ -1,0 +1,17 @@
+# The CI half of the isolation scan (RP-1, BS-48; knowledge/memory-isolation.md). Written by
+# tools/isolation/guard.py rollout in passioncode-ai/fabric-workspace; edit it there, never here.
+# It needs no marker: the owner's markers never leave his MacBook, where RP-3 runs the marker half.
+name: isolation scan
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolation-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/isolation/guard.py ci --canary .github/isolation/canary.markers.json

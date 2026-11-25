@@ -1,0 +1,10 @@
+{
+  "schema": "isolation-markers/0.1",
+  "about": "A synthetic canary, not a marker of any side (RP-1, ACC-BS-48). The CI half of the isolation scan (guard.py ci) and the pre-push hook (guard.py hook pre-push) both look for these terms, so a planted copy of one proves the scan is wired where it runs. The term names nothing real; this file is the only place it may appear, and both checks skip it. Planting it anywhere else must turn the check red.",
+  "isolated": {
+    "canary": {
+      "terms": ["pcw-isolation-canary-7d41c9e2b8a35f06"],
+      "allow": []
+    }
+  }
+}
