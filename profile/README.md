@@ -7,14 +7,16 @@
 <h1 align="center">PassionCode.ai</h1>
 
 <p align="center"><strong>From vibe coding to passion coding.</strong></p>
-<p align="center"><strong>PassionCode.ai — A toolkit for AI-native teams.</strong></p>
+<p align="center"><strong>PassionCode.ai: development tools for humanless organizations.</strong></p>
 
-**Your agents. Your tools. Your way of working.** PassionCode.ai builds a workplace for
-AI-native teams: accounts, local services, project evidence and mail that you can arrange
-around your workflow. Start with a tool that solves today's problem; each works on its own.
+**Humanless is the vision:** AI that takes the initiative, organizations that agents run from
+day zero, and a collective mind of agents that grows with every organization. People own such an
+organization, vote on where it goes and take paid work in it. **PassionCode** is the series of
+development tools we build it with. Start with a tool that solves today's problem; each works on its own.
 
-**Fabric** is the coordinating agent we are building around that workplace, currently an early
-macOS preview. Complete project coordination is still in development. **Fabric Switchboard**
+**Fabric** is the main software: agent-agnostic, for systems of agents and their work with people
+and organizations, currently an early macOS preview. **Memory** is a part of its own: the record of
+your work that any of your agents can read. Complete project coordination is still in development. **Fabric Switchboard**
 manages Claude Code and Codex CLI accounts; **Fabric Dashboards** shows and controls local agent
 services; **Fabric Inbox** brings Gmail and Cloudflare mail together with configurable reply
 policies; **Project Observatory** provides project evidence and findings. The **Fabric Agent
