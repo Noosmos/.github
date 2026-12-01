@@ -11,7 +11,7 @@ Version 2026-12-01. Part of the [Terms of Service](TERMS.md).
 | **Personal Cloud** | one person who wants their workspace and memory in our cloud | coming soon |
 | **Organization** | a company or team: one subscription billed to the organization, priced per workspace | coming soon |
 | **Enterprise** | an organization that needs its own cloud, a service level, onboarding and integration | on request |
-| **Commercial license** | white label, closed or embedded products, a modified hosted service without publishing its source, OEM distribution without the AGPL's terms ([license](COMMERCIAL-LICENSE.md)) | on request |
+| **Commercial license** | a white label that keeps its changes closed, closed or embedded products, a modified hosted service without publishing its source, OEM distribution without the AGPL's terms ([license](COMMERCIAL-LICENSE.md)) | on request |
 
 A **workspace** is one named person with their agent team, connected to PassionCode.ai in the billing month. Agents
 are not counted. An installation of the open-source apps that does not connect to our service is not a workspace and

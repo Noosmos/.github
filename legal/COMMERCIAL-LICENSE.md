@@ -9,6 +9,7 @@ what it gives. The license itself is the agreement we sign with you.
 
 - you use the products yourself or inside your organization and keep to the AGPL;
 - you change the code and share your changes under the AGPL, including with the users of a service you run with it;
+- you offer a fork under your own name and logo and share its source under the AGPL ([Trademarks](TRADEMARKS.md#forks));
 - you build an open-source project on them.
 
 An organization that wants the team workspace, the cloud, the agent architect and the brains buys the
@@ -18,7 +19,7 @@ An organization that wants the team workspace, the cloud, the agent architect an
 
 | You want to | Why the AGPL does not cover it |
 |---|---|
-| **White label**: offer the products, or a product built on them, under your own brand | rebranding is allowed by the AGPL only with the source shared; our names and logos are never licensed by it ([Trademarks](TRADEMARKS.md)); a white label usually keeps its changes closed |
+| **White label**: offer the products, or a product built on them, under your own brand while keeping your changes closed | rebranding is allowed by the AGPL only with the source shared; our names and logos are never licensed by it ([Trademarks](TRADEMARKS.md)); a white label usually keeps its changes closed |
 | Ship them inside a closed-source product, appliance or app | the AGPL requires the whole combined work to be offered under the AGPL |
 | Run a modified version as a service for others without publishing its source | AGPL section 13 requires offering the source to its network users |
 | Redistribute them as an OEM or reseller, or bundle them with your hardware, without passing on the AGPL's terms and the source | the AGPL allows redistribution, also for a fee, only with its terms and the corresponding source going with every copy |

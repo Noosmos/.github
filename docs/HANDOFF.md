@@ -17,6 +17,9 @@ D-90 series on passioncode-ai.github.io SITE-154 (record: that repository's
 - `README.md`: the site publishes the full texts.
 - Version 2026-12-01 on the five changed files. Checks: `git diff --check`, `python3 -m unittest discover -s tests`
   (102 run, OK), the IP gate on each changed file (exit 0).
+- Pass 2 (white label): `TRADEMARKS.md` and `COMMERCIAL-LICENSE.md` say a white label needs the commercial license
+  only when it keeps its source closed; a fork that shares its source under the AGPL may carry its own name and logo
+  (keeping the required notices). `SUBSCRIPTION.md` and `README.md` say the same. Trademarks version 2026-12-01.
 - Next task: the site re-pins with `node scripts/build-legal.mjs --sync <merge commit>` (passioncode-ai.github.io).
 
 ---
