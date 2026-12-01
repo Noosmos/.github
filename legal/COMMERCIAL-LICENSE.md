@@ -1,6 +1,6 @@
 # Commercial license
 
-Version 2026-11-23. PassionCode.ai's open-source products are available under the
+Version 2026-12-01. PassionCode.ai's open-source products are available under the
 [GNU AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) or under a commercial license from PassionCode.ai
 (SPDX `AGPL-3.0-only OR LicenseRef-PassionCode-Commercial`). This page says when you need the commercial license and
 what it gives. The license itself is the agreement we sign with you.
@@ -21,7 +21,7 @@ An organization that wants the team workspace, the cloud, the agent architect an
 | **White label**: offer the products, or a product built on them, under your own brand | rebranding is allowed by the AGPL only with the source shared; our names and logos are never licensed by it ([Trademarks](TRADEMARKS.md)); a white label usually keeps its changes closed |
 | Ship them inside a closed-source product, appliance or app | the AGPL requires the whole combined work to be offered under the AGPL |
 | Run a modified version as a service for others without publishing its source | AGPL section 13 requires offering the source to its network users |
-| Redistribute them as an OEM or reseller, or bundle them with your hardware | the AGPL's terms travel with every copy |
+| Redistribute them as an OEM or reseller, or bundle them with your hardware, without passing on the AGPL's terms and the source | the AGPL allows redistribution, also for a fee, only with its terms and the corresponding source going with every copy |
 | Get a warranty, an indemnity or terms your legal team needs | the AGPL comes without warranty |
 
 ## What it gives

@@ -1,8 +1,8 @@
 # PassionCode.ai: licensing and legal
 
-Version 2026-11-23. This folder is the one source of PassionCode.ai's license and service terms. The website
-([passioncode.ai/legal](https://passioncode.ai/legal/)) shows the same documents in plain words and links here for
-the full text. Where a translation differs, the English text here prevails.
+Version 2026-12-01. This folder is the one source of PassionCode.ai's license and service terms. The website
+([passioncode.ai/legal](https://passioncode.ai/legal/)) shows the same documents in plain words and publishes each
+full text with its version at `passioncode.ai/legal/<document>/`, copied from here. Where a translation differs, the English text here prevails.
 
 ## The model in one table
 
@@ -37,7 +37,7 @@ quoted on request.
 | [Privacy Policy](PRIVACY.md) | what the apps and the cloud collect, why, where it is kept and your rights; the website's own notice is [passioncode.ai/privacy](https://passioncode.ai/privacy/) |
 | [Subscription and billing](SUBSCRIPTION.md) | plans, what a payment gives and what it does not, invoices, renewal, cancellation, refunds |
 | [Cloud and data](CLOUD.md) | where data lives, what syncs and what never leaves your machine, export, deletion, learning across organizations |
-| [Commercial license](COMMERCIAL-LICENSE.md) | white label, closed and embedded use, hosted services, OEM |
+| [Commercial license](COMMERCIAL-LICENSE.md) | white label, closed and embedded use, a modified hosted service without publishing its source, OEM distribution without the AGPL's terms |
 | [Client license](CLIENT-LICENSE.md) | the license for templates, presets and brain builds we deliver |
 | [Trademarks](TRADEMARKS.md) | how the PassionCode.ai, Fabric and product names and logos may be used |
 | [Open-source program](OPEN-SOURCE-PROGRAM.md) | the free Organization subscription for open-source projects |

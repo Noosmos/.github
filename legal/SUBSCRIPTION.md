@@ -1,6 +1,6 @@
 # Subscription and billing
 
-Version 2026-11-23. Part of the [Terms of Service](TERMS.md).
+Version 2026-12-01. Part of the [Terms of Service](TERMS.md).
 
 ## Plans
 
@@ -11,7 +11,7 @@ Version 2026-11-23. Part of the [Terms of Service](TERMS.md).
 | **Personal Cloud** | one person who wants their workspace and memory in our cloud | coming soon |
 | **Organization** | a company or team: one subscription billed to the organization, priced per workspace | coming soon |
 | **Enterprise** | an organization that needs its own cloud, a service level, onboarding and integration | on request |
-| **Commercial license** | white label, closed or embedded products, hosted services ([license](COMMERCIAL-LICENSE.md)) | on request |
+| **Commercial license** | white label, closed or embedded products, a modified hosted service without publishing its source, OEM distribution without the AGPL's terms ([license](COMMERCIAL-LICENSE.md)) | on request |
 
 A **workspace** is one named person with their agent team, connected to PassionCode.ai in the billing month. Agents
 are not counted. An installation of the open-source apps that does not connect to our service is not a workspace and
@@ -62,7 +62,8 @@ that no amount of payment buys an export of the brains. Unused quota does not ro
   at commercial@passioncode.ai; it ends at the end of the paid period.
 - On cancellation the architect, updates and quota stop. A preset bought as a one-time purchase keeps working in the
   version you bought. Your developments stay yours. A cancelled plan falls back to Personal.
-- Yearly plans are refunded pro rata for unused whole months when we end the service or remove something you pay for.
+- When we end the service, or remove something you pay for and you cancel because of it, we refund the unused part
+  of the period you prepaid, pro rata by days, on monthly and yearly plans alike.
 - **Consumers in the EU** may withdraw from a paid plan within 14 days of buying it. If you ask for the service to
   start at once and use it, you pay for what was provided until you withdraw.
 

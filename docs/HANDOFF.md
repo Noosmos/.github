@@ -1,3 +1,26 @@
+# Legal texts · D-90 fixes from the site's check passes (stream S2, change CH-2) · 2026-12-01
+
+Objective: the legal texts the site renders at `passioncode.ai/legal/<document>/` (copied from `legal/` here and
+pinned by commit) say one thing about who sells, refunds, data rights and retention. Found by Codex pass 1 of the
+D-90 series on passioncode-ai.github.io SITE-154 (record: that repository's
+`docs/tasks/2026-11-30-legal-texts/d90/`).
+
+- `TERMS.md` section 1: the seller is Siarhei Sheleh's sole proprietorship registered in Poland (orchestra note O-7,
+  passioncode-platform ADR-0016); registered name, address and tax number on every order and invoice; a later
+  company only if an order names it. Section 7 points to the one refund rule in `SUBSCRIPTION.md`.
+- `SUBSCRIPTION.md`: one refund rule (unused prepaid part, pro rata by days, monthly and yearly alike); the commercial
+  license row names the modified hosted service and OEM without the AGPL's terms.
+- `PRIVACY.md`: controller as in Terms; usage counts lose the installation id after 400 days and are deleted after two
+  years (the launcher's `docs/analytics-events.md`, the same analytics host); portability (Art. 20) and the one-month
+  answer with its extension (Art. 12(3)).
+- `COMMERCIAL-LICENSE.md`: the OEM row needs the license only without the AGPL's terms and source.
+- `README.md`: the site publishes the full texts.
+- Version 2026-12-01 on the five changed files. Checks: `git diff --check`, `python3 -m unittest discover -s tests`
+  (102 run, OK), the IP gate on each changed file (exit 0).
+- Next task: the site re-pins with `node scripts/build-legal.mjs --sync <merge commit>` (passioncode-ai.github.io).
+
+---
+
 # Profile handoff · final check: every public product, current releases · 2026-10-01
 
 Objective: the profile follows ADR-0090 and lists every public product with a working link, a

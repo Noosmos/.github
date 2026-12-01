@@ -1,15 +1,17 @@
 # Terms of Service
 
-Version 2026-11-23. These terms apply when you use passioncode.ai, the connected features of the PassionCode.ai
+Version 2026-12-01. These terms apply when you use passioncode.ai, the connected features of the PassionCode.ai
 apps, PassionCode Cloud or any plan described in [Subscription and billing](SUBSCRIPTION.md). The open-source code of
 the apps is licensed separately, under its own license (below); these terms do not take away any right that license
 gives you.
 
 ## 1. Who we are
 
-"PassionCode.ai", "we" and "us" mean the provider named on your order or invoice; until a PassionCode.ai company is
-named there, it is Siarhei Sheleh, who runs PassionCode.ai. "You" means the person accepting these terms, and the
-organization they act for when they accept on its behalf. Contact: commercial@passioncode.ai.
+"PassionCode.ai", "we" and "us" mean Siarhei Sheleh, who runs PassionCode.ai as his sole proprietorship registered
+in Poland; he is the seller of every plan and license. Its registered name, business address and tax number are on
+every order and invoice. If PassionCode.ai later sells through a company, the order or invoice names that company,
+and it is the provider for that order. "You" means the person accepting these terms, and the organization they act
+for when they accept on its behalf. Contact: commercial@passioncode.ai.
 
 ## 2. What these terms cover, and what they do not
 
@@ -61,8 +63,8 @@ property and trade secrets. A subscription or a delivered build gives you the ri
 ## 7. Plans, payment and changes
 
 Plans, payment, renewal, cancellation and refunds are in [Subscription and billing](SUBSCRIPTION.md). We may change
-the service. When a change removes something you pay for, we tell you at least 30 days before and you may cancel with
-a pro-rata refund of the unused prepaid period.
+the service. When a change removes something you pay for, we tell you at least 30 days before and you may cancel;
+the refund is the one in [Subscription and billing](SUBSCRIPTION.md#renewal-cancellation-and-refunds).
 
 ## 8. Availability, warranty and liability
 

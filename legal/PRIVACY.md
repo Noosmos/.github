@@ -1,14 +1,14 @@
 # Privacy Policy
 
-Version 2026-11-23. This policy covers the PassionCode.ai apps, accounts, organization workspaces, PassionCode Cloud
+Version 2026-12-01. This policy covers the PassionCode.ai apps, accounts, organization workspaces, PassionCode Cloud
 and billing. The website passioncode.ai and its request form have their own notice at
 [passioncode.ai/privacy](https://passioncode.ai/privacy/), which this policy does not replace. Where a translation
 differs, this English text prevails.
 
 ## Who is responsible
 
-PassionCode.ai, run by Siarhei Sheleh (or the PassionCode.ai company named on your order), is the controller of the
-account, billing and usage data below. For the data an organization puts into its workspace and cloud, the
+PassionCode.ai, run by Siarhei Sheleh as his sole proprietorship registered in Poland (or the company named on your
+order, if PassionCode.ai later sells through one), is the controller of the account, billing and usage data below. For the data an organization puts into its workspace and cloud, the
 organization is the controller and we process it on its instructions ([Cloud and data](CLOUD.md#who-owns-what)).
 Contact: commercial@passioncode.ai or contact@passioncode.ai.
 
@@ -42,14 +42,17 @@ contractual clauses (GDPR Art. 44 to 46).
 ## How long
 
 Account and workspace data: while the account exists, then as [Cloud and data](CLOUD.md#cancellation-and-deletion)
-says. Architect call logs: 24 months. Invoices: as long as tax law requires. Usage counts: aggregated, without the
-installation id, after 14 months.
+says. Architect call logs: 24 months. Invoices: as long as tax law requires. Usage counts: the installation id is
+removed from them after 400 days, and they are deleted after two years.
 
 ## Your rights
 
-You can ask for access to your data, its correction or erasure, a restriction, a copy to take elsewhere, or object to
-a use based on legitimate interest (GDPR Art. 15 to 21), by writing to commercial@passioncode.ai from your account's
-address. For data an organization controls, we pass the request to it. You can also complain to a data protection
+You can ask for access to your data, its correction or erasure, a restriction, or object to a use based on legitimate
+interest (GDPR Art. 15 to 18 and 21). Where we use your data under a contract or your consent, you can also ask for it
+in a structured, machine-readable file to take to another provider, or have us send it there directly (Art. 20). Write
+to commercial@passioncode.ai from your account's address. We answer within one month of receiving the request; if
+requests are complex or many, we may extend this by up to two further months and tell you why within the first month
+(Art. 12(3)). For data an organization controls, we pass the request to it. You can also complain to a data protection
 authority (Art. 77); in Poland that is the President of the Personal Data Protection Office (UODO).
 
 ## Security
