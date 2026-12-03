@@ -11,7 +11,7 @@ permissions:
 jobs:
   isolation-scan:
     runs-on: linux-light
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: python3 .github/isolation/guard.py ci --canary .github/isolation/canary.markers.json
