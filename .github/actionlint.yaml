@@ -1,0 +1,6 @@
+# The runner labels of the organisation's Forgejo runners (studio-agent STU-1108): actionlint
+# knows only GitHub's hosted labels and would fail every workflow that asks for ours.
+self-hosted-runner:
+  labels:
+    - linux-cloud
+    - linux-light

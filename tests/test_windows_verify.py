@@ -1,6 +1,7 @@
 """actions/windows-signing/verify/verify.ps1 against real files, on Windows.
 
-Runs where PowerShell 7 and Authenticode exist (the self-test's `windows` job): the running
+Runs where PowerShell 7 and Authenticode exist (a Windows machine; the organisation's Forgejo
+runners are Linux only since 2026-12-04, ORGPROFILE-11), and skips elsewhere: the running
 pwsh.exe is Microsoft-signed with a timestamp and must pass; an unsigned copy of a script must
 fail and be named; a signer that is not the expected one must fail.
 """

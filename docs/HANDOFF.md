@@ -1,3 +1,23 @@
+# CI on our Forgejo · runner labels the organisation has · 2026-12-04
+
+Objective: CI on `main` runs and is green on our Forgejo (the primary since 2026-12-02), as the harness probe asked
+(board request `ec020027`, 2026-12-03 22:26 UTC: the merge `c05f75d` red). Row ORGPROFILE-10.
+
+- Cause: the workflows asked for `ubuntu-latest`, `macos-latest` and `windows-latest`; no runner of the
+  organisation carries them, so runs waited and were cancelled (studio-agent STU-1108). The code on `main` was clean:
+  the same checks pass locally.
+- The isolation scan: the forge owner's guard rollout moved it to `linux-light` (merge `589d1f8`, 2026-12-03 23:02
+  UTC); that file stays theirs (fabric-workspace `tools/isolation/guard.py rollout`).
+- This change: `self-test.yml` runs on `linux-cloud` in `node:24-bookworm`, Linux only, nightly 22:00 UTC (23:00 in
+  Warsaw in winter); `.github/actionlint.yaml` names our runner labels, without which actionlint failed on
+  `linux-light`. The macOS and Windows legs wait for runners: ORGPROFILE-11 (a Mac run before every `v1.X.Y` release).
+- Checks on the branch: guard `ci` clean; `python3 -m unittest discover -s tests` 102 OK (4 skipped) under Python
+  3.11 and 3.14; `scripts/check-floating-tag.py` in step; shellcheck and actionlint exit 0; the IP gate passes.
+- Next task: read the forge's isolation scan on the merge and the first nightly self-test (22:00 UTC); both green
+  close ORGPROFILE-10.
+
+---
+
 # Legal texts · D-90 fixes from the site's check passes (stream S2, change CH-2) · 2026-12-01
 
 Objective: the legal texts the site renders at `passioncode.ai/legal/<document>/` (copied from `legal/` here and
