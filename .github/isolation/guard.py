@@ -673,7 +673,7 @@ permissions:
 jobs:
   isolation-scan:
     runs-on: {runs_on}
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: python3 {script} ci --canary {canary}
@@ -681,7 +681,8 @@ jobs:
 
 
 # The runner label the scan asks for: a light runner process (capacity 1, 1 GiB) that takes short checks, so they do
-# not queue behind heavy builds (CEO, 2026-12-03). Every side's runners carry the same label.
+# not queue behind heavy builds (CEO, 2026-12-03). Every side's runners carry the same label. On it a large
+# repository's checkout alone takes 5 to 10 minutes, so the job has 20 (a 5-minute limit cut the scan off, 03.12).
 RUNS_ON = "linux-light"
 
 
