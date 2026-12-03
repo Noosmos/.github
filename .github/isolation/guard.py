@@ -8,8 +8,9 @@ RP-1 of amendment A-18 (BS-48, A-17 PM-23). The owner's markers never leave his 
                 copy of the owner's ledger of sides or map of stores, and on the synthetic canary
                 (canary.markers.json) anywhere but its own file. The canary proves the scan runs where it is wired.
   hook          The pre-push half, on a person's own machine with HIS markers (~/.config/fabric-isolation/
-                markers.local.json, mode 600): every line a push adds is matched against his sides and the canary.
-                Fails closed when he has no markers yet.
+                markers.local.json, mode 600): what a push adds is matched against his sides and the canary, per
+                hunk and per name: matches on the + lines minus those on the paired - lines, so a name kept in a
+                modified line is not counted again (request 441da5a0). Fails closed when he has no markers yet.
   (RP-3)        The marker half with the owner's markers runs on his MacBook (isolation_scan.py), not here.
 
 Doors for the second founder's onboarding step (and anyone's):
@@ -17,11 +18,13 @@ Doors for the second founder's onboarding step (and anyone's):
   install-hooks writes the pre-push hook into every local clone of an organisation repository, chaining what was there
   self-test     a real `git push` to a throwaway local remote: the canary must be refused, a clean push must pass
   rollout       writes the vendored copy (this file, the canary, the workflow) into another repository's checkout
+  paths         every outbound path of the estate (outbound-paths.json beside this file): its scanner, its mode and a
+                fresh canary; exit 0 only when no path is open and every canary is ok (709 step 12.5)
 
 Nothing here prints a matched text, a marker or a term: counts, sides and paths only. Standard library only, so the
 same file is vendored into every organisation repository and runs on a stock CI runner.
 
-Exit codes: 0 clean, 1 findings (or a hook that must block), 2 configuration missing or invalid.
+Exit codes: 0 clean, 1 findings (or a hook that must block), 2 settings missing or invalid.
 """
 from __future__ import annotations
 
@@ -59,6 +62,19 @@ def real_terms(spec: dict) -> list[str]:
     return [t for t in spec.get("terms", []) if isinstance(t, str) and t and not t.startswith("<")]
 
 
+# The same word rule as isolation_scan.term_pattern (kept identical: test_matcher_matches_isolation_scan_engine).
+WORD_CHAR = "0-9A-Za-zА-Яа-яЁё"
+
+
+def term_pattern(term: str) -> str:
+    body = re.escape(term)
+    if re.match(f"[{WORD_CHAR}]", term):
+        body = f"(?:(?<![{WORD_CHAR}])|(?=(?-i:[A-ZА-ЯЁ])))" + body
+    if re.search(r"[A-Za-z]$", term):
+        body += "(?-i:(?![a-z]))"
+    return body
+
+
 def compile_markers(markers: dict) -> dict[str, re.Pattern]:
     """One case-insensitive pattern per side, longest term first: the same engine as isolation_scan.py."""
     out = {}
@@ -66,7 +82,7 @@ def compile_markers(markers: dict) -> dict[str, re.Pattern]:
         terms = real_terms(spec)
         if not terms:
             continue
-        out[side] = re.compile("|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True)), re.I)
+        out[side] = re.compile("|".join(term_pattern(t) for t in sorted(terms, key=len, reverse=True)), re.I)
     return out
 
 
@@ -116,7 +132,10 @@ def count(text: str, pat: re.Pattern, allows: list[re.Pattern]) -> int:
 
 
 def git(*args: str, cwd: str | Path | None = None, input: str | None = None) -> str:
-    out = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, input=input)
+    # errors="replace": git cuts a combined-diff hunk header at a byte count, often inside a UTF-8 character
+    # (board finding 799d4db7); strict decoding crashed the hook and refused the push.
+    out = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8",
+                         errors="replace", input=input)
     if out.returncode != 0:
         raise ConfigError(f"git {args[0]} failed: {out.stderr.strip()[:200]}")
     return out.stdout
@@ -145,9 +164,11 @@ LEDGER_FIXTURES = ".github/isolation/ledger-fixtures.sha256"
 
 
 def ledger_fixtures(root: Path) -> dict:
-    """Synthetic fixtures of the ledger schema a repository may commit (a contract's own tests), each allowed by the
-    SHA-256 of its exact text: `<sha256>  <path>` per line in .github/isolation/ledger-fixtures.sha256. A changed
-    file, or one not listed, is a finding again."""
+    """Synthetic fixtures a repository may commit (a contract's own tests), each allowed by the SHA-256 of its exact
+    text: `<sha256>  <path>` per line in .github/isolation/ledger-fixtures.sha256. A listed file passes the
+    owner-ledger, markers-file and local-file checks (a tool that reads `<name>.<host>.json` with the host `local`
+    keeps that name in its fixture, 35abc6c6); the canary check still reads it. A changed file, or one not listed, is
+    a finding again."""
     f = root / LEDGER_FIXTURES
     out = {}
     if f.is_file():
@@ -171,10 +192,11 @@ def ci_findings(root: Path, canary_path: Path) -> list[dict]:
         if rel == canary_rel:
             continue
         name = rel.rsplit("/", 1)[-1]
-        if name.endswith(".local.json"):
+        text = read_text(root / rel)
+        listed = text is not None and fixtures.get(rel) == hashlib.sha256(text.encode("utf-8")).hexdigest()
+        if name.endswith(".local.json") and not listed:
             findings.append({"check": "local-file", "path": rel, "hits": 1})
             continue
-        text = read_text(root / rel)
         if text is None:
             continue
         for side, pat in pats.items():
@@ -192,10 +214,10 @@ def ci_findings(root: Path, canary_path: Path) -> list[dict]:
             if schema.startswith("isolation-markers/") or "isolated" in data and isinstance(data["isolated"], dict):
                 sides = [s for s, spec in data.get("isolated", {}).items()
                          if isinstance(spec, dict) and real_terms(spec)]
-                if sides:
+                if sides and not listed:
                     findings.append({"check": "markers-file", "path": rel, "hits": len(sides)})
             elif schema.startswith(LEDGER_SCHEMAS):
-                if fixtures.get(rel) == hashlib.sha256(text.encode("utf-8")).hexdigest():
+                if listed:
                     continue  # a listed synthetic fixture of the schema itself, exact bytes only
                 findings.append({"check": "owner-ledger", "path": rel, "hits": 1})
     return findings
@@ -228,16 +250,58 @@ def cmd_ci(args) -> int:
 # ------------------------------------------------------------------ pre-push hook
 
 
+def diff_hunks(diff: str) -> list[tuple[str, list[str], list[str]]]:
+    """(path, added lines, removed lines) per hunk of a `git show -U0` diff.
+
+    File headers are read only between a `diff ` line and the first `@@` of the file: inside a hunk every line starts
+    with ` `, `+`, `-` or `\\`, so an added line `++ x` (shown as `+++ x`) is content, never taken for a header.
+    A combined diff of a merge (`@@@`) keeps the earlier rule, every line starting with `+` is added, and pairs no
+    removed line with it, so a merge is judged on its added text alone."""
+    out: list[tuple[str, list[str], list[str]]] = []
+    path: str | None = None
+    in_hunk = combined = False
+    for line in diff.splitlines():
+        if line.startswith("diff "):
+            path, in_hunk = None, False
+        elif line.startswith("@@"):
+            in_hunk, combined = True, line.startswith("@@@")
+            if path is not None:
+                out.append((path, [], []))
+        elif not in_hunk:
+            if line.startswith("+++ "):
+                target = line[4:]
+                path = None if target == "/dev/null" else target[2:] if target.startswith("b/") else target
+        elif path is not None and line[:1] == "+":
+            out[-1][1].append(line[1:])
+        elif path is not None and line[:1] == "-" and not combined:
+            out[-1][2].append(line[1:])
+    return out
+
+
 def added_lines(diff: str) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
-    path = None
-    for line in diff.splitlines():
-        if line.startswith("+++ "):
-            target = line[4:]
-            path = None if target == "/dev/null" else target[2:] if target.startswith("b/") else target
-        elif line.startswith("+") and path is not None:
-            out.setdefault(path, []).append(line[1:])
+    for path, added, _ in diff_hunks(diff):
+        out.setdefault(path, []).extend(added)
     return out
+
+
+def found(text: str, pat: re.Pattern, allows: list[re.Pattern]) -> dict[str, int]:
+    """Each matched name (case folded) with its number of matches; never printed."""
+    for a in allows:
+        text = a.sub(" ", text)
+    out: dict[str, int] = {}
+    for m in pat.finditer(text):
+        k = m.group(0).casefold()
+        out[k] = out.get(k, 0) + 1
+    return out
+
+
+def net_new(added: list[str], removed: list[str], pat: re.Pattern, allows: list[re.Pattern]) -> int:
+    """Matches a hunk really adds: per name, its matches on the + lines minus those on the paired - lines (request
+    441da5a0). A name kept in a modified line counts 0; a name added, swapped in or repeated still counts."""
+    plus = found("\n".join(added), pat, allows)
+    minus = found("\n".join(removed), pat, allows)
+    return sum(max(0, n - minus.get(k, 0)) for k, n in plus.items())
 
 
 def pushed_commits(stdin: str) -> list[str]:
@@ -247,8 +311,10 @@ def pushed_commits(stdin: str) -> list[str]:
         if len(parts) < 4 or set(parts[1]) == {"0"}:
             continue  # a malformed line or a deletion pushes no content
         local, remote = parts[1], parts[3]
-        rng = git("rev-list", local, "--not", "--remotes") if set(remote) == {"0"} else \
-            git("rev-list", f"{remote}..{local}")
+        # Commits any remote-tracking ref already holds are on a server: they passed this guard when pushed, or came
+        # from the server. A branch that merged main would otherwise rescan all of main (request bae4a6fc).
+        since = [] if set(remote) == {"0"} else [f"^{remote}"]
+        rng = git("rev-list", local, *since, "--not", "--remotes")
         commits += [c for c in rng.split() if c not in commits]
     return commits
 
@@ -275,21 +341,22 @@ def cmd_hook(args) -> int:
         blocked = []
         for c in commits:
             diff = git("show", "--format=", "-U0", "--no-color", "--no-ext-diff", "--no-renames", c)
-            for path, lines in added_lines(diff).items():
+            hits_of: dict[tuple[str, str], int] = {}
+            for path, added, removed in diff_hunks(diff):
                 if path.rsplit("/", 1)[-1] == DEFAULT_CANARY.name:
                     continue  # the canary's own definition
-                text = "\n".join(lines)
                 for side, pat in pats.items():
-                    hits = count(text, pat, allow_patterns(merged, side))
+                    hits = net_new(added, removed, pat, allow_patterns(merged, side))
                     if hits:
-                        blocked.append((c[:10], side, path, hits))
+                        hits_of[(path, side)] = hits_of.get((path, side), 0) + hits
+            blocked += [(c[:10], side, path, hits) for (path, side), hits in hits_of.items()]
     except ConfigError as exc:
         print(f"isolation guard: {exc}; the push is blocked (fail closed).", file=sys.stderr)
         return 1
     if not blocked:
         return 0
-    print("isolation guard (pre-push): blocked. Lines this push adds name a side that must not reach this "
-          "repository (counts and paths only):", file=sys.stderr)
+    print("isolation guard (pre-push): blocked. Text this push adds names a side that must not reach this "
+          "repository (new matches, counts and paths only):", file=sys.stderr)
     for c, side, path, hits in blocked:
         print(f"  {c} {path}: {hits} match(es) of side {side}", file=sys.stderr)
     print("Remove those lines (rewrite the unpushed commits), then push again. Rule: knowledge/memory-isolation.md.",
@@ -366,8 +433,14 @@ exit 0
 """
 
 
+# Our forges: GitHub and, since 2026-12-02, the organisation's self-hosted forge, reached over loopback (127.0.0.1 or
+# localhost) on any port, as an ssh remote `ssh://git@<loopback>:<port>/<owner>/<repo>.git`. A clone whose origin moved
+# to that forge is still the same organisation's clone and keeps its pre-push guard.
+FORGE_REMOTE = re.compile(r"(?:github\.com|127\.0\.0\.1(?::\d+)?|localhost(?::\d+)?)[:/]([^/]+/[^/]+?)(\.git)?/?$")
+
+
 def remote_owner_repo(url: str) -> str:
-    m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(\.git)?/?$", url.strip())
+    m = FORGE_REMOTE.search(url.strip())
     return m.group(1).lower() if m else ""
 
 
@@ -423,6 +496,73 @@ def org_clones(root: Path, orgs: list[str]) -> list[tuple[Path, str]]:
     return out
 
 
+# A clone whose core.hooksPath is a tracked folder of its work tree: our hook cannot be written there (it would be
+# committed). As the IP gate does (tools/ipgate, wrap_tracked_hooks), the guard goes into <common git dir>/isolation-hooks
+# with a forwarder for every other hook name to the tracked folder, resolved in the work tree it runs in, and the wrapper
+# is named in <git dir>/isolation-hooks.config,
+# included at the end of the clone's config so it wins over the clone's own core.hooksPath line, which stays as it is
+# (a project's setup may rewrite it). A clone the IP gate wrapped already has its hooks inside the git dir and takes the
+# ordinary install (the IP gate's slot). If the IP gate wraps a clone after us, its include comes later and wins: then
+# --check reads its folder, names the clone missing, and install-hooks puts the guard into its slot.
+WRAP_DIR = "isolation-hooks"
+WRAP_CONFIG = "isolation-hooks.config"
+FORWARDED_HOOKS = ("applypatch-msg", "pre-applypatch", "post-applypatch", "pre-commit", "pre-merge-commit",
+                   "prepare-commit-msg", "commit-msg", "post-commit", "pre-rebase", "post-checkout", "post-merge",
+                   "pre-push", "pre-receive", "update", "proc-receive", "post-receive", "post-update",
+                   "reference-transaction", "push-to-checkout", "pre-auto-gc", "post-rewrite", "sendemail-validate",
+                   "post-index-change")
+FORWARD_SCRIPT = """#!/bin/sh
+{mark} forwarder (installed by tools/isolation/guard.py install-hooks): runs the clone's tracked hook
+tracked="{tracked}"
+case "$tracked" in /*) ;; *) tracked="$(git rev-parse --show-toplevel)/$tracked" ;; esac
+hook="$tracked/{which}"
+if [ -x "$hook" ]; then
+  exec "$hook" "$@"
+fi
+exit 0
+"""
+
+
+def local_hooks_path(repo: Path) -> str:
+    """The clone's own core.hooksPath line (its local config, includes not followed)."""
+    try:
+        return git("config", "--local", "--no-includes", "--get", "core.hooksPath", cwd=repo).strip()
+    except ConfigError:
+        return ""
+
+
+def wrap_tracked_hooks(repo: Path, guard_path: Path) -> Path:
+    """Write the guard and the forwarders into <common git dir>/isolation-hooks and include the wrapper's config at the
+    end of the clone's config. Raises ConfigError when the tracked folder cannot be read or the include does not win."""
+    tracked = local_hooks_path(repo)
+    if not tracked or Path(tracked).name == WRAP_DIR:
+        raise ConfigError(f"{repo.name}: the tracked hooks folder cannot be read (core.hooksPath {tracked!r})")
+    gitdir = Path(git("rev-parse", "--git-common-dir", cwd=repo).strip())
+    gitdir = gitdir if gitdir.is_absolute() else repo / gitdir
+    wrap = gitdir / WRAP_DIR
+    wrap.mkdir(parents=True, exist_ok=True)
+    for which in FORWARDED_HOOKS:
+        target = wrap / (CHAINED if which == "pre-push" else which)
+        target.write_text(FORWARD_SCRIPT.format(mark=HOOK_MARK, tracked=tracked, which=which), encoding="utf-8")
+        target.chmod(0o755)
+    hook = wrap / "pre-push"
+    hook.write_text(HOOK_SCRIPT.format(mark=HOOK_MARK, guard=str(guard_path), chained=CHAINED), encoding="utf-8")
+    hook.chmod(0o755)
+    config = gitdir / WRAP_CONFIG
+    config.write_text(f"# {HOOK_MARK[2:]}: install-hooks; the clone's own core.hooksPath stays in its config\n"
+                      f"[core]\n\thooksPath = {wrap}\n", encoding="utf-8")
+    try:
+        includes = git("config", "--local", "--get-all", "include.path", cwd=repo).split("\n")
+    except ConfigError:
+        includes = []
+    if str(config) not in includes:
+        git("config", "--local", "--add", "include.path", str(config), cwd=repo)
+    if Path(git("config", "--get", "core.hooksPath", cwd=repo).strip()) != wrap:
+        raise ConfigError(f"{repo.name}: core.hooksPath does not read the wrapper after the include (an earlier "
+                          f"include of the clone's config wins)")
+    return wrap
+
+
 def cmd_install_hooks(args) -> int:
     root = Path(os.path.expanduser(args.root))
     guard_path = Path(__file__).resolve()
@@ -430,12 +570,20 @@ def cmd_install_hooks(args) -> int:
     missing, done, skipped = [], [], []
     for repo, name in clones:
         _, inside = hooks_dir_of(repo)
-        if not inside:
-            skipped.append(f"{name}: hooks live in a tracked folder; not installed")
-            continue
         if args.check:
-            if not installed_in(repo):
+            if not inside:
+                missing.append(f"{name} (hooks live in the tracked folder {local_hooks_path(repo) or '?'}; "
+                               f"install-hooks wraps it)")
+            elif not installed_in(repo):
                 missing.append(name)
+            continue
+        if not inside:
+            try:
+                wrap_tracked_hooks(repo, guard_path)
+            except ConfigError as exc:
+                skipped.append(f"{name}: {exc}")
+                continue
+            done.append(f"{name} (wrapping the tracked {local_hooks_path(repo)})")
             continue
         install_into(repo, guard_path)
         done.append(name)
@@ -452,7 +600,7 @@ def cmd_install_hooks(args) -> int:
             print(f"missing: {m}")
         if not clones:
             print(f"no clone of {', '.join(args.org)} under {root}")
-        ok = not missing and markers_ok and bool(clones)
+        ok = not missing and not skipped and markers_ok and bool(clones)
         print("every organisation clone has the pre-push guard" if ok else "the pre-push guard is not complete")
         return 0 if ok else 1
     for d in done:
@@ -524,7 +672,7 @@ permissions:
   contents: read
 jobs:
   isolation-scan:
-    runs-on: ubuntu-latest
+    runs-on: {runs_on}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -532,9 +680,14 @@ jobs:
 {tests}"""
 
 
-def workflow_yaml(script: str, canary: str, tests: str | None = None) -> str:
+# The runner label the scan asks for: a light runner process (capacity 1, 1 GiB) that takes short checks, so they do
+# not queue behind heavy builds (CEO, 2026-12-03). Every side's runners carry the same label.
+RUNS_ON = "linux-light"
+
+
+def workflow_yaml(script: str, canary: str, tests: str | None = None, runs_on: str = RUNS_ON) -> str:
     extra = f"      - run: python3 -m unittest discover -s {tests} -p 'test_guard.py'\n" if tests else ""
-    return WORKFLOW.format(script=script, canary=canary, tests=extra)
+    return WORKFLOW.format(script=script, canary=canary, tests=extra, runs_on=runs_on)
 
 
 def cmd_rollout(args) -> int:
@@ -553,6 +706,110 @@ def cmd_rollout(args) -> int:
 
 
 # ------------------------------------------------------------------ main
+
+
+# ---- paths (709 step 12.5): every outbound path, its scanner and a fresh canary -------------------------------------
+
+COVERED_MODES = {"enforce", "exempt"}
+
+
+def _age_hours(at: str) -> float | None:
+    import datetime as dt
+    try:
+        t = dt.datetime.fromisoformat(re.sub(r"\.\d+", "", at).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if t.tzinfo is None:
+        return None
+    return (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 3600
+
+
+def probe_canary(canary: dict | None, mode: str, remote: bool) -> tuple[bool, str]:
+    """(ok, detail). A path exempt by rule needs no canary; any other path without a readable, fresh, passing record
+    or command is not ok. Nothing here prints a payload: only results, ages and reasons."""
+    if mode == "exempt":
+        return True, "exempt by rule"
+    if not canary:
+        return False, "no canary defined"
+    kind = canary.get("kind")
+    if kind == "command":
+        argv = canary.get("argv")
+        if not isinstance(argv, list) or not argv:
+            return False, "command canary without argv"
+        argv = [str(a).replace("{here}", str(HERE)).replace("{python}", sys.executable) for a in argv]
+        try:
+            r = subprocess.run(argv, capture_output=True, text=True, timeout=int(canary.get("timeout_s", 120)))
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return False, f"command did not finish: {type(e).__name__}"
+        return (r.returncode == 0), f"command exit {r.returncode}"
+    if kind == "file":
+        host = canary.get("host", "local")
+        path = canary.get("path", "")
+        if host != "local":
+            if not remote:
+                return False, f"record on {host}; run with --remote to read it"
+            try:
+                r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", host, "cat", path],
+                                   capture_output=True, text=True, timeout=60)
+            except (OSError, subprocess.TimeoutExpired) as e:
+                return False, f"record on {host} not read: {type(e).__name__}"
+            if r.returncode != 0:
+                return False, f"record on {host} not readable"
+            text = r.stdout
+        else:
+            f = Path(os.path.expanduser(path))
+            if not f.is_file():
+                return False, "record not found"
+            text = f.read_text(encoding="utf-8", errors="replace")
+        try:
+            rec = json.loads(text)
+        except ValueError:
+            return False, "record is not JSON"
+        field, want = canary.get("field"), canary.get("equals")
+        got = rec.get(field) if isinstance(rec, dict) else None
+        if got != want:
+            return False, f"{field} is {got!r}, expected {want!r}"
+        age = _age_hours(rec.get(canary.get("at_field", "at")))
+        if age is None:
+            return False, "record has no readable time"
+        if age > float(canary.get("max_age_h", 26)):
+            return False, f"record {age:.1f} h old, older than {canary.get('max_age_h', 26)} h"
+        return True, f"{field} {want!r}, {age:.1f} h old"
+    return False, f"unknown canary kind {kind!r}"
+
+
+def cmd_paths(args) -> int:
+    try:
+        reg = json.loads(Path(args.registry).read_text(encoding="utf-8"))
+        rows = reg["paths"]
+        assert reg.get("schema") == "outbound-paths/1" and isinstance(rows, list)
+    except (OSError, ValueError, KeyError, AssertionError, TypeError):
+        print(f"paths: registry {args.registry} missing or not outbound-paths/1", file=sys.stderr)
+        return 2
+    import datetime as dt
+    out = []
+    for row in rows:
+        mode = row.get("mode", "none")
+        scanner = row.get("scanner")
+        ok, detail = probe_canary(row.get("canary"), mode, args.remote)
+        covered = scanner is not None and mode in COVERED_MODES
+        out.append({"name": row.get("name"), "ref": row.get("ref"), "owner": row.get("owner"), "scanner": scanner,
+                    "mode": mode, "covered": covered, "canary_ok": bool(ok and covered), "canary_detail": detail,
+                    "request": row.get("request")})
+    open_n = sum(1 for p in out if not p["covered"])
+    failing = sum(1 for p in out if not p["canary_ok"])
+    report = {"schema": "outbound-paths-status/1",
+              "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "registry": str(args.registry), "paths": out, "open": open_n, "canaries_not_ok": failing}
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+    else:
+        for p in out:
+            state = "covered" if p["covered"] else "OPEN"
+            print(f"{state:8} {'ok ' if p['canary_ok'] else 'no '} {p['name']:28} {p['mode']:8} {p['owner']}: "
+                  f"{p['canary_detail']}")
+        print(f"paths {len(out)}, open {open_n}, canaries not ok {failing}")
+    return 0 if open_n == 0 and failing == 0 else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -588,11 +845,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", required=True)
     p.add_argument("--canary", default=str(DEFAULT_CANARY))
 
+    p = sub.add_parser("paths", help="every outbound path: its scanner and a fresh canary (709 step 12.5)")
+    p.add_argument("--registry", default=str(HERE / "outbound-paths.json"))
+    p.add_argument("--remote", action="store_true", help="read canary records kept on another machine over ssh")
+    p.add_argument("--json", action="store_true")
+
     args = ap.parse_args(argv)
     if getattr(args, "org", None) is None and args.cmd == "install-hooks":
         args.org = ["passioncode-ai"]
     return {"ci": cmd_ci, "hook": cmd_hook, "markers-add": cmd_markers_add, "install-hooks": cmd_install_hooks,
-            "self-test": cmd_self_test, "rollout": cmd_rollout}[args.cmd](args)
+            "self-test": cmd_self_test, "rollout": cmd_rollout, "paths": cmd_paths}[args.cmd](args)
 
 
 if __name__ == "__main__":
