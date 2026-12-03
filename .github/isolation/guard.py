@@ -11,9 +11,9 @@ RP-1 of amendment A-18 (BS-48, A-17 PM-23). The owner's markers never leave his 
                 markers.local.json, mode 600): what a push adds is matched against his sides and the canary, per
                 hunk and per name: matches on the + lines minus those on the paired - lines, so a name kept in a
                 modified line is not counted again (request 441da5a0). Fails closed when he has no markers yet.
-                The `allow` of a side holds plain strings (allowed everywhere) or scoped allows {text, paths,
-                repos, why}: the text is allowed only in files matching `paths` (fnmatch) of the `repos` named
-                (CEO decision 03.12, request 187350df); without a matching path it never applies.
+                The `allow` of a side holds plain strings (allowed everywhere); its `allow_scoped` holds objects
+                {text, paths, repos, why}: the text is allowed only in files matching `paths` (fnmatch) of the
+                `repos` named (CEO decision 03.12, request 187350df); without a matching path it never applies.
   (RP-3)        The marker half with the owner's markers runs on his MacBook (isolation_scan.py), not here.
 
 Doors for the second founder's onboarding step (and anyone's):
@@ -106,12 +106,11 @@ def allow_patterns(markers: dict, side: str, path: str | None = None, repo: str 
     2026-12-03 on a request of the platform: an infrastructure name kept in one folder of one repository, nowhere
     else)."""
     spec = markers.get("isolated", {}).get(side, {})
-    out = []
-    for a in spec.get("allow", []):
-        if isinstance(a, str) and a:
-            out.append(re.compile(re.escape(a), re.I))
-        elif isinstance(a, dict) and isinstance(a.get("text"), str) and a["text"] \
-                and scoped_allow_applies(a, path, repo):
+    out = [re.compile(re.escape(a), re.I) for a in spec.get("allow", []) if isinstance(a, str) and a]
+    # Scoped allows live under their own key, so every older reader of `allow` (installed copies of this file and of
+    # isolation_scan.py, which expect strings) never meets an object (an object in `allow` broke them, 03.12).
+    for a in spec.get("allow_scoped", []):
+        if isinstance(a, dict) and isinstance(a.get("text"), str) and a["text"] and scoped_allow_applies(a, path, repo):
             out.append(re.compile(re.escape(a["text"]), re.I))
     return out
 
