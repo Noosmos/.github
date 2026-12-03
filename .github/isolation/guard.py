@@ -11,6 +11,9 @@ RP-1 of amendment A-18 (BS-48, A-17 PM-23). The owner's markers never leave his 
                 markers.local.json, mode 600): what a push adds is matched against his sides and the canary, per
                 hunk and per name: matches on the + lines minus those on the paired - lines, so a name kept in a
                 modified line is not counted again (request 441da5a0). Fails closed when he has no markers yet.
+                The `allow` of a side holds plain strings (allowed everywhere) or scoped allows {text, paths,
+                repos, why}: the text is allowed only in files matching `paths` (fnmatch) of the `repos` named
+                (CEO decision 03.12, request 187350df); without a matching path it never applies.
   (RP-3)        The marker half with the owner's markers runs on his MacBook (isolation_scan.py), not here.
 
 Doors for the second founder's onboarding step (and anyone's):
@@ -29,6 +32,7 @@ Exit codes: 0 clean, 1 findings (or a hook that must block), 2 settings missing 
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import getpass
 import hashlib
 import json
@@ -86,9 +90,30 @@ def compile_markers(markers: dict) -> dict[str, re.Pattern]:
     return out
 
 
-def allow_patterns(markers: dict, side: str) -> list[re.Pattern]:
+def scoped_allow_applies(entry: dict, path: str | None, repo: str | None) -> bool:
+    """A scoped allow ({text, paths, repos, why}) applies only to a file whose path matches one of `paths` (fnmatch;
+    `*` crosses `/`) in a repository named in `repos` (owner/name, case folded), when `repos` is given. Without a path
+    (a caller that judges text, not a file) or without `paths` it never applies: it fails closed."""
+    globs = [g for g in entry.get("paths") or [] if isinstance(g, str) and g]
+    if path is None or not globs or not any(fnmatch.fnmatchcase(path, g) for g in globs):
+        return False
+    repos = [str(r).lower() for r in entry.get("repos") or []]
+    return not repos or (repo or "").lower() in repos
+
+
+def allow_patterns(markers: dict, side: str, path: str | None = None, repo: str | None = None) -> list[re.Pattern]:
+    """A side's allows: every plain string, and each scoped allow whose path and repository match (CEO decision of
+    2026-12-03 on a request of the platform: an infrastructure name kept in one folder of one repository, nowhere
+    else)."""
     spec = markers.get("isolated", {}).get(side, {})
-    return [re.compile(re.escape(a), re.I) for a in spec.get("allow", []) if a]
+    out = []
+    for a in spec.get("allow", []):
+        if isinstance(a, str) and a:
+            out.append(re.compile(re.escape(a), re.I))
+        elif isinstance(a, dict) and isinstance(a.get("text"), str) and a["text"] \
+                and scoped_allow_applies(a, path, repo):
+            out.append(re.compile(re.escape(a["text"]), re.I))
+    return out
 
 
 def load_json(path: Path) -> dict:
@@ -337,6 +362,10 @@ def cmd_hook(args) -> int:
     merged = {"isolated": sides}
     pats = compile_markers(merged)
     try:
+        repo = remote_owner_repo(git("remote", "get-url", "origin"))
+    except ConfigError:
+        repo = ""  # no origin: a scoped allow naming a repository does not apply
+    try:
         commits = pushed_commits(sys.stdin.read())
         blocked = []
         for c in commits:
@@ -346,7 +375,7 @@ def cmd_hook(args) -> int:
                 if path.rsplit("/", 1)[-1] == DEFAULT_CANARY.name:
                     continue  # the canary's own definition
                 for side, pat in pats.items():
-                    hits = net_new(added, removed, pat, allow_patterns(merged, side))
+                    hits = net_new(added, removed, pat, allow_patterns(merged, side, path, repo))
                     if hits:
                         hits_of[(path, side)] = hits_of.get((path, side), 0) + hits
             blocked += [(c[:10], side, path, hits) for (path, side), hits in hits_of.items()]
