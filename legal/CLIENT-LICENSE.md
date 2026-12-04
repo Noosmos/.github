@@ -1,9 +1,9 @@
 # PassionCode.ai Client License
 
-Version 2026-11-23. SPDX identifier: `LicenseRef-PassionCode-Client`. This license applies to the templates, presets,
+Version 2026-12-04. SPDX identifier: `LicenseRef-PassionCode-Client`. This license applies to the templates, presets,
 agent builds, brain builds and knowledge-area content ("the Deliverables") PassionCode.ai delivers to a customer
-under a subscription, an order or a service agreement. It does not apply to the open-source products, which keep the
-AGPL-3.0 or a commercial license.
+under a subscription, an order or a service agreement. It does not apply to the products themselves, which are licensed
+for use under the [Terms of Service](TERMS.md#2a-using-the-apps) or a [commercial license](COMMERCIAL-LICENSE.md).
 
 Copyright (c) 2026 Siarhei Sheleh (PassionCode.ai). All rights reserved except as granted below.
 

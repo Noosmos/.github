@@ -1,6 +1,6 @@
 # Subscription and billing
 
-Version 2026-12-01. Part of the [Terms of Service](TERMS.md).
+Version 2026-12-04. Part of the [Terms of Service](TERMS.md).
 
 ## Plans
 
@@ -11,11 +11,10 @@ Version 2026-12-01. Part of the [Terms of Service](TERMS.md).
 | **Personal Cloud** | one person who wants their workspace and memory in our cloud | coming soon |
 | **Organization** | a company or team: one subscription billed to the organization, priced per workspace | coming soon |
 | **Enterprise** | an organization that needs its own cloud, a service level, onboarding and integration | on request |
-| **Commercial license** | a white label that keeps its changes closed, closed or embedded products, a modified hosted service without publishing its source, OEM distribution without the AGPL's terms ([license](COMMERCIAL-LICENSE.md)) | on request |
+| **Commercial license** | a white label, the products inside your own product, a service for others, OEM or reseller distribution ([license](COMMERCIAL-LICENSE.md)) | on request |
 
 A **workspace** is one named person with their agent team, connected to PassionCode.ai in the billing month. Agents
-are not counted. An installation of the open-source apps that does not connect to our service is not a workspace and
-pays nothing.
+are not counted. An installation of the apps that does not connect to our service is not a workspace.
 
 ## What a payment gives
 
@@ -38,7 +37,8 @@ pays nothing.
 - It does not give the right to resell, white-label or embed the products in a closed product: that is a
   [commercial license](COMMERCIAL-LICENSE.md).
 - It does not give rights to our trademarks beyond the [Trademark policy](TRADEMARKS.md).
-- It does not change your rights under the AGPL in the open-source code: you have them with or without a plan.
+- It does not change the apps' use license ([Terms of Service](TERMS.md#2a-using-the-apps)): a person has it with or
+  without a plan, and an organization has it through its subscription.
 - It does not promise a business result; agents assist, people decide.
 
 ## Quotas and overuse
