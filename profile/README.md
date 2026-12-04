@@ -7,12 +7,12 @@
 <h1 align="center">PassionCode.ai</h1>
 
 <p align="center"><strong>From vibe coding to passion coding.</strong></p>
-<p align="center"><strong>PassionCode.ai: development tools for humanless organizations.</strong></p>
+<p align="center"><strong>PassionCode.ai: Noosmos's development tools for humanless organizations.</strong></p>
 
-**Humanless is the vision:** AI that takes the initiative, organizations that agents run from
+**Noosmos** is the organization behind it. Its vision: AI that takes the initiative, organizations that agents run from
 day zero, and a collective mind of agents that grows with every organization. People own such an
-organization, vote on where it goes and take paid work in it. **PassionCode** is the series of
-development tools we build it with. Start with a tool that solves today's problem; each works on its own.
+organization, vote on where it goes and take paid work in it. **PassionCode** is Noosmos's group of
+development tools we build it with: Fabric, Memory, Humanless organizations and the rest. Start with a tool that solves today's problem; each works on its own.
 
 **Fabric** is the main software: agent-agnostic, for systems of agents and their work with people
 and organizations, currently an early macOS preview. **Memory** is a part of its own: the record of
@@ -88,7 +88,7 @@ Gmail has not yet been accepted on a real account.
 
 **Stop managing agents one by one. Start operating projects.**
 
-Fabric is the CEO AI agent we are building around that direction. Its current focus is
+Fabric is the tool agents run on, the CEO agent among them, and we are building it around that direction. Its current focus is
 agent management: keeping context, work and decisions together. The longer-term aim is
 to coordinate projects while people remain accountable for goals and authority.
 
@@ -104,7 +104,7 @@ reply yet, and Fabric has no MCP entry of its own for other agents yet.
 
 | Project | Role | Status |
 |---|---|---|
-| [Fabric](https://github.com/passioncode-ai/fabric) | The CEO AI agent: desktop app and engine | Public · AGPL-3.0 · macOS early preview 0.2.0 |
+| [Fabric](https://github.com/passioncode-ai/fabric) | The tool agents run on: desktop app and engine | Public · AGPL-3.0 · macOS early preview 0.2.0 |
 | [Fabric Switchboard](https://github.com/passioncode-ai/fabric-switchboard) | Local Claude Code and Codex account manager | Public · AGPL-3.0 · beta 0.4.0-beta.1 |
 | [Fabric Dashboards](https://github.com/passioncode-ai/fabric-dashboards) | Local agent services on a Mac in one window | Public · AGPL-3.0 · release 0.3.0 |
 | [Fabric Inbox](https://github.com/passioncode-ai/fabric-inbox) | Desktop mail client with agents on your addresses | Public · AGPL-3.0 · development preview 0.8.2 |
