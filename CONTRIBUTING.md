@@ -65,8 +65,9 @@ After landing, publish through Fabric's workspace sync and verify the recorded s
 
 | Name | What it is |
 |---|---|
-| **PassionCode.ai** (short: PassionCode) | the organization; its toolkit is for AI-native teams |
-| **Fabric** | the product: the CEO AI agent — the desktop app and its engine |
+| **Noosmos** | the organization that builds PassionCode.ai |
+| **PassionCode.ai** (short: PassionCode) | Noosmos's group of tools for AI-native teams |
+| **Fabric** | the PassionCode tool agents run on, its CEO agent among them: the desktop app and its engine |
 | **Fabric Inbox**, **Fabric Dashboards**, **Fabric Switchboard**, **Fabric VR** | Fabric's tools; each also works on its own. Use the full name before the short one |
 | **Fabric Agent Contract**, **Fabric Agent Adapter** | what makes any agent Fabric-compatible; protocol ids stay lowercase (`fabric-service/0.1`) |
 | **Fabric Workspace** | the wiki of how every tool works, and the knowledge base |
