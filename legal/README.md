@@ -1,6 +1,6 @@
 # PassionCode.ai: licensing and legal
 
-Version 2026-12-01. This folder is the one source of PassionCode.ai's license and service terms. The website
+Version 2026-12-04. This folder is the one source of PassionCode.ai's license and service terms. The website
 ([passioncode.ai/legal](https://passioncode.ai/legal/)) shows the same documents in plain words and publishes each
 full text with its version at `passioncode.ai/legal/<document>/`, copied from here. Where a translation differs, the English text here prevails.
 
@@ -8,19 +8,18 @@ full text with its version at `passioncode.ai/legal/<document>/`, copied from he
 
 | Who | What it costs | What they get |
 |---|---|---|
-| **A person** for their own projects | free | every open-source tool, on their own machines, with no limit of time or features: Fabric, Switchboard, Inbox, Dashboards, Observatory, the launcher, the Agent Contract and Adapter |
-| **An open-source project** | free | the same tools, and the Organization subscription free of charge for the project's team through the [open-source program](OPEN-SOURCE-PROGRAM.md) |
-| **An organization** | paid, two ways | **1. The Organization subscription**, bought inside the product and billed to the organization: the team's shared workspace, PassionCode Cloud, the agent architect and the organization's brain, product presets, administration and support ([Subscription](SUBSCRIPTION.md), [Cloud](CLOUD.md)). **2. A commercial license**, bought from us directly: a white label that keeps its changes closed, a closed or embedded product, a modified hosted service without publishing its source ([Commercial license](COMMERCIAL-LICENSE.md)), through [passioncode.ai/business](https://passioncode.ai/business/) or commercial@passioncode.ai |
+| **A person** for their own projects | free | every app, on their own machines, with no limit of time or features: Fabric, Switchboard, Inbox, Dashboards, Observatory, the launcher ([Terms](TERMS.md#2a-using-the-apps)) |
+| **An open-source project** | free | the same apps, and the Organization subscription free of charge for the project's team through the [open-source program](OPEN-SOURCE-PROGRAM.md) |
+| **An organization** | paid, two ways | **1. The Organization subscription**, bought inside the product and billed to the organization: the team's shared workspace, PassionCode Cloud, the agent architect and the organization's brain, product presets, administration and support ([Subscription](SUBSCRIPTION.md), [Cloud](CLOUD.md)). **2. A commercial license**, bought from us directly: a white label, the products inside your own product, a service for others, OEM distribution ([Commercial license](COMMERCIAL-LICENSE.md)), through [passioncode.ai/business](https://passioncode.ai/business/) or commercial@passioncode.ai |
 
 Prices are published when each plan opens. Until then the plans read "Coming soon" and the commercial license is
 quoted on request.
 
 ## What is open and what is ours
 
-- **Open, so you can inspect everything that touches your code and your money.** The tools above are open source
-  under the [GNU AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), or available under a commercial license
-  (SPDX `AGPL-3.0-only OR LicenseRef-PassionCode-Commercial`). You may run, study, change and share them as the AGPL
-  allows, for any purpose.
+- **Licensed for use: the apps.** The apps above are licensed, not sold: free for a person, and for an organization
+  by subscription or a commercial license. Our agent skills and other open projects stay open source under the
+  license stated in each. A version released earlier under another license keeps it.
 - **Closed, and never published: the brains.** The knowledge base of agents, the templates our agents are assembled
   from, the brain engine (how a brain learns, sleeps, heals and is searched), the access model between brains and the
   learning across organizations are PassionCode.ai's trade secrets. They run only on our servers or reach a customer
@@ -37,11 +36,11 @@ quoted on request.
 | [Privacy Policy](PRIVACY.md) | what the apps and the cloud collect, why, where it is kept and your rights; the website's own notice is [passioncode.ai/privacy](https://passioncode.ai/privacy/) |
 | [Subscription and billing](SUBSCRIPTION.md) | plans, what a payment gives and what it does not, invoices, renewal, cancellation, refunds |
 | [Cloud and data](CLOUD.md) | where data lives, what syncs and what never leaves your machine, export, deletion, learning across organizations |
-| [Commercial license](COMMERCIAL-LICENSE.md) | a white label that keeps its changes closed, closed and embedded use, a modified hosted service without publishing its source, OEM distribution without the AGPL's terms |
+| [Commercial license](COMMERCIAL-LICENSE.md) | a white label, the products inside your own product, a service for others, OEM distribution |
 | [Client license](CLIENT-LICENSE.md) | the license for templates, presets and brain builds we deliver |
 | [Trademarks](TRADEMARKS.md) | how the PassionCode.ai, Fabric and product names and logos may be used |
 | [Open-source program](OPEN-SOURCE-PROGRAM.md) | the free Organization subscription for open-source projects |
-| [Contributor License Agreement](../CLA.md) | what a contribution grants, which keeps the dual license possible |
+| [Contributor License Agreement](../CLA.md) | what a contribution to our open projects grants |
 
 ## Contact
 

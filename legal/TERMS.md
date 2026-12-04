@@ -1,9 +1,9 @@
 # Terms of Service
 
-Version 2026-12-01. These terms apply when you use passioncode.ai, the connected features of the PassionCode.ai
-apps, PassionCode Cloud or any plan described in [Subscription and billing](SUBSCRIPTION.md). The open-source code of
-the apps is licensed separately, under its own license (below); these terms do not take away any right that license
-gives you.
+Version 2026-12-04. These terms apply when you use passioncode.ai, the PassionCode.ai apps and their connected features,
+PassionCode Cloud or any plan described in [Subscription and billing](SUBSCRIPTION.md). Section 2a says on what terms
+you may use the apps. Our open projects keep the open-source license stated in each, and these terms do not take away
+any right that license gives you.
 
 ## 1. Who we are
 
@@ -17,13 +17,30 @@ for when they accept on its behalf. Contact: commercial@passioncode.ai.
 
 | You use | Governed by |
 |---|---|
-| The open-source apps' code (Fabric, Switchboard, Inbox, Dashboards, Observatory, the launcher, the Agent Contract and Adapter) | the GNU AGPL-3.0, or a commercial license you signed ([Commercial license](COMMERCIAL-LICENSE.md)) |
-| The apps running on your machines without a PassionCode.ai account | the app's license; nothing here requires you to accept these terms |
+| The apps (Fabric, Switchboard, Inbox, Dashboards, Observatory, the launcher), with or without a PassionCode.ai account | the use license in section 2a, your plan, or a commercial license you signed ([Commercial license](COMMERCIAL-LICENSE.md)) |
+| Our agent skills and other open projects | the open-source license stated in each |
 | A PassionCode.ai account, an organization workspace, PassionCode Cloud, the agent architect, presets, support | these terms, [Subscription and billing](SUBSCRIPTION.md), [Cloud and data](CLOUD.md), and the [Privacy Policy](PRIVACY.md) |
 | Templates, presets and brain builds we deliver | the [Client license](CLIENT-LICENSE.md) |
 | Our names and logos | the [Trademark policy](TRADEMARKS.md) |
 
 Where an order or contract you signed with us says something different, the signed document wins.
+
+## 2a. Using the apps
+
+The apps are licensed, not sold. PassionCode.ai grants you a non-exclusive, non-transferable license to install and
+use them on your own machines while you keep to these terms:
+
+- **A person** may use every app for their own projects, free of charge, with no limit of time or features.
+- **An organization** uses them by the [Organization subscription](SUBSCRIPTION.md), or under a
+  [commercial license](COMMERCIAL-LICENSE.md) for what a subscription does not cover. Until the Organization
+  subscription is on sale, an organization's members may use the apps as a person does. The team of an open-source
+  project gets the subscription free of charge through the [open-source program](OPEN-SOURCE-PROGRAM.md).
+
+Without a commercial license you do not modify, sell, rent, sublicense or redistribute the apps, offer them or a product built
+on them to others as a service or under your own brand, or remove our notices; and you do not reverse engineer or
+decompile them except as far as the law allows despite this clause. Third-party code inside the apps keeps its own
+license. A version of an app released before 2026-12-04 under another license keeps that license for the copies made
+under it; this license covers the versions released since.
 
 ## 3. Your account
 
@@ -44,7 +61,7 @@ You do not:
 5. use the service to break the law, infringe others' rights, send spam or malware, or attack any system;
 6. use the service in a way that harms its other users or its security.
 
-These limits apply to the service. They do not restrict what the AGPL lets you do with the open-source code.
+These limits apply to the service; section 2a says what applies to the apps themselves.
 
 ## 5. Your content and your data
 
@@ -69,7 +86,7 @@ the refund is the one in [Subscription and billing](SUBSCRIPTION.md#renewal-canc
 ## 8. Availability, warranty and liability
 
 We work to keep the service available and secure; any service level we commit to is written in your order. Apart from
-what an order promises, the service and the open-source apps are provided "as is". Agents make mistakes: you review
+what an order promises, the service and the apps are provided "as is". Agents make mistakes: you review
 what they do before it reaches your customers, your money or your production systems.
 
 To the extent the law allows, our total liability under these terms in any 12 months is limited to what you paid us
@@ -80,7 +97,7 @@ intent or gross negligence, or the rights a consumer has by law.
 ## 9. Suspension and ending
 
 You may stop using the service at any time. We may suspend access that breaks section 4 or puts the service or others
-at risk, telling you why, and end the account if the breach is not fixed within 14 days of our notice (at once for a
+at risk, telling you why, and end the account and your license under section 2a if the breach is not fixed within 14 days of our notice (at once for a
 serious or repeated breach). On ending, [Cloud and data](CLOUD.md#cancellation-and-deletion) says what happens to your
 data, and sections 4 to 6, 8 and 10 continue.
 
