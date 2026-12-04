@@ -1,11 +1,18 @@
 # The CI half of the isolation scan (RP-1, BS-48; knowledge/memory-isolation.md). Written by
 # tools/isolation/guard.py rollout in passioncode-ai/fabric-workspace; edit it there, never here.
 # It needs no marker: the owner's markers never leave his MacBook, where RP-3 runs the marker half.
+# When: every pull request (its gate), every merge to main or master (one light status each) and by hand. No run on a push to
+# another branch: its pull request runs it. The complete suite runs nightly, never here (the CI policy of 2026-09-25).
+# One group per branch, never cancelling the running scan: at most one running and one waiting.
 name: isolation scan
 on:
   push:
+    branches: [main, master]
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: isolation-scan-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
