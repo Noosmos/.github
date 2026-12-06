@@ -1,3 +1,31 @@
+# RF-13 · the install path needs no GitHub · 2026-12-07
+
+Objective: nothing here depends on GitHub (harness track RF-13, the owner's order of 2026-12-06). passioncode-ai left
+GitHub on 2026-12-06 (https://github.com/passioncode-ai and https://github.com/passioncode-ai/.github answer 404,
+read 2026-12-06 23:32 UTC). Board request `f73d0cc4` hands this repository one P0 row, `README.md:11` (the quick start's
+`git clone https://github.com/passioncode-ai/.github`), and 19 P1 rows due 2026-12-09.
+
+- Done: `README.md` quick start and the `AGENTS.md` Install row clone from the organization's Forgejo
+  (`ssh://git@127.0.0.1:2222/passioncode-ai/.github.git`); the claims that GitHub renders the profile and the
+  after-merge check against github.com are replaced by the forge (`git ls-remote origin main`).
+- Test: `tests/test_off_github.py` (4 tests) reads the clone commands the two documents give, checks they name the
+  forge, and runs the README's clone against a throwaway forge (a bare copy of the checkout) with every github.com
+  URL rewritten to a scheme git cannot open; a control test proves the block holds. Red on the old documents (3
+  failures), green on the new.
+- Live: with github.com blocked the same way, `git ls-remote` of the forge URL answers `20e65ae` for `HEAD` and
+  `main`, and `git fetch origin main` exits 0. A fresh `git clone` on the Studio was refused by the disk sentry
+  (15.4 GB free, under its 42 GB copies line), so the clone itself is proven by the test, not by a live copy.
+- Checks: `git diff --check` exit 0; `python3 -m unittest discover -s tests` 106 OK (8 skipped). shellcheck and
+  actionlint are not installed on this machine; this change touches no shell script or workflow.
+- Not done here: the 19 P1 rows. The scan's `table.json` and `scan/build.py` are on the requesting machine, so the
+  rebuild count was not taken here and the rows were matched by reading the repository: ORGPROFILE-12 in
+  [backlog.md](backlog.md) lists them.
+- Next task: on the requesting machine, re-run `final-version/external-deps/scan/build.py` and read the
+  `passioncode-ai/.github` rows (the P0 must be gone); then ORGPROFILE-12 by 2026-12-09, the release workflow first,
+  in step with the release feed's move to Forgejo releases.
+
+---
+
 # CI on our Forgejo · runner labels the organisation has · 2026-12-04
 
 Objective: CI on `main` runs and is green on our Forgejo (the primary since 2026-12-02), as the harness probe asked
