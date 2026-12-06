@@ -20,8 +20,8 @@
 ## What this repository is
 
 The `.github` repository of the `passioncode-ai` organization: the public organization profile
-([profile/README.md](profile/README.md), rendered on https://github.com/passioncode-ai), its brand
-assets ([assets/](assets/)), and the defaults GitHub applies to every repository without its own —
+([profile/README.md](profile/README.md), rendered on GitHub until the organization left it on 2026-12-06), its brand
+assets ([assets/](assets/)), and the defaults every repository without its own inherited on GitHub:
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the
 [pull request template](.github/pull_request_template.md). It lists only public-safe products.
 
@@ -37,13 +37,14 @@ product adopts it: [release-signing/README.md](release-signing/README.md).
 
 | What | Command |
 |---|---|
-| Install | none — clone it |
+| Install | none: `git clone ssh://git@127.0.0.1:2222/passioncode-ai/.github.git` from the organization's Forgejo (no github.com step) |
 | Test (the gate) | `git diff --check`; `python3 -m unittest discover -s tests`; `shellcheck actions/*/*.sh scripts/*.sh`; `actionlint`; then confirm every link target in the changed files resolves |
-| Build | none; GitHub renders `main` |
+| Build | none; nothing renders `main` publicly since the organization left GitHub on 2026-12-06 |
 | MCP (register + proving call) | none: no MCP server |
 
-After merge, confirm anonymously that https://github.com/passioncode-ai serves the profile
-([docs/HANDOFF.md](docs/HANDOFF.md)).
+After merge, confirm `git ls-remote origin main` names the merge commit on the Forgejo
+([docs/HANDOFF.md](docs/HANDOFF.md)). https://github.com/passioncode-ai answers 404 since 2026-12-06, so it is
+no longer a check.
 
 ## Local rules
 
