@@ -1,6 +1,6 @@
 # Terms of Service
 
-Version 2026-12-04. These terms apply when you use passioncode.ai, the PassionCode.ai apps and their connected features,
+Version 2026-12-11. These terms apply when you use passioncode.ai, the PassionCode.ai apps and their connected features,
 PassionCode Cloud or any plan described in [Subscription and billing](SUBSCRIPTION.md). Section 2a says on what terms
 you may use the apps. Our open projects keep the open-source license stated in each, and these terms do not take away
 any right that license gives you.
@@ -68,8 +68,14 @@ These limits apply to the service; section 2a says what applies to the apps them
 What you and your agents put into the service or build with it stays yours: code, documents, data, your organization's
 brain, your modified templates and agents. You give us the rights we need to host, process, back up and show it to you
 and the people you allow, only to provide the service. How data is kept, synced, exported and deleted, and the one thing
-we learn from use (anonymised technical lessons, never your data, with a right to opt out), is in
+we learn from use by default (anonymised technical lessons, never your data, with a right to opt out), is in
 [Cloud and data](CLOUD.md).
+
+Your data is never used to train or fine-tune a model unless your organization gives a "Training Opt-in": a separate
+agreement, off by default and never pre-selected, that names the data sets or classes of records it covers, states
+what your organization receives in return, is recorded, and may be revoked at any time. It grants only the rights it
+states, and personal data is used under it only on a valid legal basis. What it covers and what happens when you
+revoke it are in [Cloud and data](CLOUD.md#training-opt-in).
 
 ## 6. Our property
 

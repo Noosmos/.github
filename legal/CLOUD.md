@@ -1,14 +1,15 @@
 # Cloud and data
 
-Version 2026-11-23. Part of the [Terms of Service](TERMS.md). Personal data is handled as the
+Version 2026-12-11. Part of the [Terms of Service](TERMS.md). Personal data is handled as the
 [Privacy Policy](PRIVACY.md) says.
 
 ## Local first
 
-The PassionCode.ai apps run on your machines and do not send your work to us. Your code, your projects, your agents'
-conversations and your model keys stay on the machine that holds them. Models are called by each machine's own agents
-with your own subscriptions and keys. Without a PassionCode.ai account nothing reaches our servers except the
-anonymous usage counts each app describes and lets you switch off.
+The PassionCode.ai apps run on your machines and do not send your work to us, unless your organization gives a
+[Training Opt-in](#training-opt-in), and then only the records within its scope. Your model keys stay on the machine
+that holds them, and outside a Training Opt-in so do your code, your projects and your agents' conversations. Models
+are called by each machine's own agents with your own subscriptions and keys. Without a PassionCode.ai account
+nothing reaches our servers except the anonymous usage counts each app describes and lets you switch off.
 
 ## What syncs when you connect
 
@@ -52,9 +53,32 @@ stay on our servers and are never published.
 
 What makes our agents better for everyone is technical lessons: how an agent fails, which fix held, which pattern
 works. From your use we may keep such lessons only in anonymised form, stripped of your data, names, content and
-anything that identifies you, and reviewed before they enter our knowledge base. Your data is never used to train
-models and never shown to another customer. You may opt out of contributing lessons on every plan, in the workspace's
+anything that identifies you, and reviewed before they enter our knowledge base. Your data is never shown to another
+customer. It is never used to train or fine-tune a model unless your organization gives a
+[Training Opt-in](#training-opt-in). You may opt out of contributing lessons on every plan, in the workspace's
 settings or by writing to us; opting out does not reduce your service.
+
+## Training Opt-in
+
+A "Training Opt-in" is a separate agreement in which an organization lets PassionCode.ai use records of its work to
+train or fine-tune models. Without one, nothing of yours trains or fine-tunes a model. It is off by default: no plan
+includes it, no setting or box is turned on or ticked in advance, and saying no changes nothing in your plan or
+service. Someone who can act for your organization signs it.
+
+- **Scope.** It names the data sets or classes of records it covers and the uses it allows. Nothing outside that scope
+  is used, and you may narrow the scope at any time.
+- **Paid.** Your organization receives in return what the agreement states, such as a payment, a credit or a lower
+  price.
+- **Scrubbed.** Before a record is used, secrets, keys, names and other personal data are removed or anonymised. Raw
+  records are never passed on to anyone or shown to another customer.
+- **Recorded.** We keep each Training Opt-in with its scope, date, terms and signer. Each record used carries a
+  provenance record: the agreement, the scope, the scrub method and the date.
+- **Revocable.** You may revoke it at any time, in whole or in part, by writing to commercial@passioncode.ai. From the
+  day we receive your notice, no record it covered is used for further training, and the copies we kept for training
+  are deleted within 30 days. A model trained before then is not retrained or deleted: it keeps what it learned from
+  the scrubbed records.
+- **Personal data.** Personal data is used under a Training Opt-in only on a valid legal basis under data protection
+  law, which the agreement names, and special categories of personal data (GDPR Art. 9) are left out.
 
 ## Cancellation and deletion
 

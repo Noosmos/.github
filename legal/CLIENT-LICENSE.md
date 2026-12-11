@@ -1,6 +1,6 @@
 # PassionCode.ai Client License
 
-Version 2026-12-04. SPDX identifier: `LicenseRef-PassionCode-Client`. This license applies to the templates, presets,
+Version 2026-12-11. SPDX identifier: `LicenseRef-PassionCode-Client`. This license applies to the templates, presets,
 agent builds, brain builds and knowledge-area content ("the Deliverables") PassionCode.ai delivers to a customer
 under a subscription, an order or a service agreement. It does not apply to the products themselves, which are licensed
 for use under the [Terms of Service](TERMS.md#2a-using-the-apps) or a [commercial license](COMMERCIAL-LICENSE.md).
@@ -35,7 +35,10 @@ delivered.
 You grant PassionCode.ai a perpetual, non-exclusive, royalty-free license to learn de-identified technical mechanics
 (how an agent failed, which fix held, which pattern worked) from your use of the Deliverables and to use them in its
 knowledge base. This never covers your data, content or anything that identifies you, and you may opt out at any time
-([Cloud and data](CLOUD.md#learning-across-organizations)).
+([Cloud and data](CLOUD.md#learning-across-organizations)). Your data and content are never used to train or
+fine-tune a model unless you sign a separate agreement for it (a "Training Opt-in"): off by default, paid, limited to
+the data sets or classes it names, recorded and revocable at any time, as
+[Cloud and data](CLOUD.md#training-opt-in) describes.
 
 ## 5. Confidentiality
 

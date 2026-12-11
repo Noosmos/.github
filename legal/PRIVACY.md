@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Version 2026-12-01. This policy covers the PassionCode.ai apps, accounts, organization workspaces, PassionCode Cloud
+Version 2026-12-11. This policy covers the PassionCode.ai apps, accounts, organization workspaces, PassionCode Cloud
 and billing. The website passioncode.ai and its request form have their own notice at
 [passioncode.ai/privacy](https://passioncode.ai/privacy/), which this policy does not replace. Where a translation
 differs, this English text prevails.
@@ -23,9 +23,12 @@ Contact: commercial@passioncode.ai or contact@passioncode.ai.
 | Billing: the organization's billing details, invoices, payment status | to bill and keep accounts | contract, Art. 6(1)(b); legal obligation, Art. 6(1)(c) |
 | Anonymous usage counts from the apps: counts and kinds of events, versions, operating system, an installation id | to see which features work and fix errors | legitimate interest, Art. 6(1)(f); each app has a switch to turn them off |
 | Anonymised technical lessons from use | to improve the agents for every customer | legitimate interest, Art. 6(1)(f); you may opt out ([Cloud and data](CLOUD.md#learning-across-organizations)) |
+| Records an organization includes in a Training Opt-in, after names and other personal data are removed or anonymised | to train or fine-tune models within the scope the opt-in names | for personal data handled before it is removed or anonymised, the legal basis the opt-in names for each kind of data, for example consent, Art. 6(1)(a), which can be withdrawn at any time, Art. 7(3); nothing without the organization's Training Opt-in ([Cloud and data](CLOUD.md#training-opt-in)) |
 
-We do not sell personal data, share it with advertisers or use it to train models. The apps never send your code,
-files, paths, model keys or conversations to us.
+We do not sell personal data or share it with advertisers, and we do not use it to train or fine-tune models unless
+an organization gives a [Training Opt-in](CLOUD.md#training-opt-in); then only on a valid legal basis, with special
+categories of personal data left out. The apps never send your model keys to us, and outside a Training Opt-in they
+never send your code, files, paths or conversations.
 
 ## Who processes it for us
 
