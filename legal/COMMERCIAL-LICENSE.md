@@ -1,9 +1,13 @@
 # Commercial license
 
-Version 2026-12-04. PassionCode.ai's products (Fabric, Switchboard, Inbox, Dashboards, Observatory and the launcher) are licensed
+Version 2026-12-11. PassionCode.ai's products (Fabric, Switchboard, Inbox, Dashboards, Observatory and the launcher) are licensed
 for use: free for a person under the [Terms of Service](TERMS.md#2a-using-the-apps), and for an organization by the
 [Organization subscription](SUBSCRIPTION.md) or under this commercial license. This page says when you need the
 commercial license and what it gives. The license itself is the agreement we sign with you.
+
+Okolos, our browser security product, is open source under the GNU AGPL-3.0 only. This commercial license also
+covers it, for use the AGPL does not allow: building it into a closed-source product, or running a changed version
+as a hosted service without publishing its source.
 
 ## You do not need it when
 

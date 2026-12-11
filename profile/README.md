@@ -110,8 +110,8 @@ version, its requirements and its limits.
 | Fabric Agent Adapter | Makes an agent Fabric-compatible: kits, skills, a conformance probe | Licensed for use · released |
 | [Project Observatory](https://passioncode.ai/observatory/) | Local dashboard for your agents' projects | Licensed for use · released |
 | Project Observatory Contract | Observatory's schemas and admission fixtures for a Fabric host | Licensed for use |
-| Okolos | Browser security for the age of AI agents | Pre-alpha, no release |
-| PassionCode.ai launcher | Installs and updates every PassionCode.ai skill and plugin: `npx @passioncode-ai/passioncode@latest update` | Licensed for use · released |
+| Okolos | Browser security for the age of AI agents | Open source under AGPL-3.0, or a commercial license · pre-alpha, no release |
+| PassionCode.ai launcher | Installs and updates every PassionCode.ai skill and plugin; each enrolled computer gets a private install link ([passioncode.ai/start](https://passioncode.ai/start/)) | Licensed for use · released |
 | [PassionCode.ai](https://passioncode.ai/) | Public home and product pages | Live website |
 
 Each product page lists the current version, its release notes and its requirements.

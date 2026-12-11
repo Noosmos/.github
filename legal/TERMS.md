@@ -18,7 +18,7 @@ for when they accept on its behalf. Contact: commercial@passioncode.ai.
 | You use | Governed by |
 |---|---|
 | The apps (Fabric, Switchboard, Inbox, Dashboards, Observatory, the launcher), with or without a PassionCode.ai account | the use license in section 2a, your plan, or a commercial license you signed ([Commercial license](COMMERCIAL-LICENSE.md)) |
-| Our agent skills and other open projects | the open-source license stated in each |
+| Our agent skills, Okolos and other open projects | the open-source license stated in each (for Okolos, the GNU AGPL-3.0 only, or a commercial license) |
 | A PassionCode.ai account, an organization workspace, PassionCode Cloud, internal design reviews, presets, support | these terms, [Subscription and billing](SUBSCRIPTION.md), [Cloud and data](CLOUD.md), and the [Privacy Policy](PRIVACY.md) |
 | Templates, presets and brain builds we deliver | the [Client license](CLIENT-LICENSE.md) |
 | Our names and logos | the [Trademark policy](TRADEMARKS.md) |

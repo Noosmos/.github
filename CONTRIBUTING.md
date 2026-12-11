@@ -125,12 +125,14 @@ The CLA lets PassionCode.ai offer your contribution under both licenses. What ea
 A shared base keeps the process and the documentation format the same across repositories and
 people, which removes a whole class of mistakes. Adapt it to your own style; keep the base.
 
-- **[sshlg-skills](https://github.com/ssheleg/sshlg-skills)** — `task-pipeline` (a change moves
+- **sshlg-skills**: `task-pipeline` (a change moves
   through brief → design → spec → plan → build → tests → docs), `agent-sync` (leases on shared
-  files and race-free ids), and the rest of the family. Install: `npx --yes sshlg-skills@latest update`.
-- **[@passioncode-ai/passioncode](https://www.npmjs.com/package/@passioncode-ai/passioncode)** —
-  every PassionCode.ai skill for every agent on the machine, including `working-in-passioncode`
-  (the organization's rules as a skill). Install: `npx @passioncode-ai/passioncode@latest update`.
+  files and race-free ids), and the rest of the family.
+- **The PassionCode.ai launcher**: every PassionCode.ai skill for every agent on the machine, including
+  `working-in-passioncode` (the organization's rules as a skill).
+
+Both are installed through the enrolment on [passioncode.ai/start](https://passioncode.ai/start/): each enrolled
+computer gets a private install link.
 
 ## 8. Security
 

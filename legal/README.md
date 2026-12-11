@@ -19,7 +19,10 @@ quoted on request.
 
 - **Licensed for use: the apps.** The apps above are licensed, not sold: free for a person, and for an organization
   by subscription or a commercial license. Our agent skills and other open projects stay open source under the
-  license stated in each. A version released earlier under another license keeps it.
+  license stated in each. Okolos, our browser security product, is one of them: open source under the GNU AGPL-3.0
+  only, or under a commercial license for use the AGPL does not allow
+  ([passioncode.ai/business](https://passioncode.ai/business/)). A version released earlier under another license
+  keeps it.
 - **Closed, and never published: the brains.** The knowledge base of agents, the templates our agents are assembled
   from, the brain engine (how a brain learns, sleeps, heals and is searched), the access model between brains and the
   learning across organizations are PassionCode.ai's trade secrets. They run only on our servers or reach a customer
