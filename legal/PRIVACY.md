@@ -19,7 +19,7 @@ Contact: commercial@passioncode.ai or contact@passioncode.ai.
 | Account: name, work email, organization, role, sign-in records | to run your account and workspace | contract, Art. 6(1)(b) |
 | Workspace records: members, access levels, the shared board, spend and usage your agents report | to provide the workspace | contract, Art. 6(1)(b) |
 | Cloud content you choose to host | to host it for you, as your processor | the organization's instructions, Art. 28 |
-| Architect and review calls: the artefact sent, the answer, counts and a log of each call | to answer, to meter the quota, to protect the service from extraction | contract, Art. 6(1)(b); legitimate interest in security, Art. 6(1)(f) |
+| Design review calls (an internal design review or a review by an independent model): the artefact sent, the answer, counts and a log of each call | to answer, to meter the quota, to protect the service from extraction | contract, Art. 6(1)(b); legitimate interest in security, Art. 6(1)(f) |
 | Billing: the organization's billing details, invoices, payment status | to bill and keep accounts | contract, Art. 6(1)(b); legal obligation, Art. 6(1)(c) |
 | Anonymous usage counts from the apps: counts and kinds of events, versions, operating system, an installation id | to see which features work and fix errors | legitimate interest, Art. 6(1)(f); each app has a switch to turn them off |
 | Anonymised technical lessons from use | to improve the agents for every customer | legitimate interest, Art. 6(1)(f); you may opt out ([Cloud and data](CLOUD.md#learning-across-organizations)) |
@@ -45,7 +45,7 @@ contractual clauses (GDPR Art. 44 to 46).
 ## How long
 
 Account and workspace data: while the account exists, then as [Cloud and data](CLOUD.md#cancellation-and-deletion)
-says. Architect call logs: 24 months. Invoices: as long as tax law requires. Usage counts: the installation id is
+says. Design review call logs: 24 months. Invoices: as long as tax law requires. Usage counts: the installation id is
 removed from them after 400 days, and they are deleted after two years.
 
 ## Your rights

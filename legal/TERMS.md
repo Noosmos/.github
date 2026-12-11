@@ -19,7 +19,7 @@ for when they accept on its behalf. Contact: commercial@passioncode.ai.
 |---|---|
 | The apps (Fabric, Switchboard, Inbox, Dashboards, Observatory, the launcher), with or without a PassionCode.ai account | the use license in section 2a, your plan, or a commercial license you signed ([Commercial license](COMMERCIAL-LICENSE.md)) |
 | Our agent skills and other open projects | the open-source license stated in each |
-| A PassionCode.ai account, an organization workspace, PassionCode Cloud, the agent architect, presets, support | these terms, [Subscription and billing](SUBSCRIPTION.md), [Cloud and data](CLOUD.md), and the [Privacy Policy](PRIVACY.md) |
+| A PassionCode.ai account, an organization workspace, PassionCode Cloud, internal design reviews, presets, support | these terms, [Subscription and billing](SUBSCRIPTION.md), [Cloud and data](CLOUD.md), and the [Privacy Policy](PRIVACY.md) |
 | Templates, presets and brain builds we deliver | the [Client license](CLIENT-LICENSE.md) |
 | Our names and logos | the [Trademark policy](TRADEMARKS.md) |
 
@@ -52,8 +52,9 @@ have been used by someone else.
 
 You do not:
 
-1. try to copy, extract or rebuild the brains, templates, knowledge base or engine behind the service, through the
-   architect, agent review, presets or any other door, by systematic or automated querying, or by any other means;
+1. try to copy, extract or rebuild the brains, templates, knowledge base or engine behind the service, through an
+   internal design review, a review by an independent model, presets or any other door, by systematic or automated
+   querying, or by any other means;
 2. reverse engineer, decompile or probe the closed parts of the service, except as far as the law allows despite this
    clause;
 3. resell, sublicense or offer the service, or a white-labelled version of it, to others without a commercial license;

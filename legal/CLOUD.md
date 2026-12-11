@@ -17,7 +17,7 @@ nothing reaches our servers except the anonymous usage counts each app describes
 |---|---|---|
 | An organization workspace | members, roles, the shared board (tasks, their notes, who holds what), the workspace's settings, and the spend and usage records your agents report | your source code, your files, model keys, the content of your agents' conversations |
 | PassionCode Cloud | what you choose to host there: the workspace, its memory, the agents you run in the cloud and their data | anything you keep on your own machines |
-| The agent architect and agent review | the artefact you send for a call (an agent definition, a design, a diff, a decision) and the answer | anything you did not send |
+| An internal design review or a review by an independent model | the artefact you send for a call (an agent definition, a design, a diff, a decision) and the answer | anything you did not send |
 | Billing | the organization's billing details and invoices | card numbers, which stay with the payment provider |
 
 Data moves encrypted in transit. Machines of one organization reach each other through the organization's own relay,

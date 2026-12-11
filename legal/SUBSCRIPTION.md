@@ -1,6 +1,6 @@
 # Subscription and billing
 
-Version 2026-12-04. Part of the [Terms of Service](TERMS.md).
+Version 2026-12-11. Part of the [Terms of Service](TERMS.md).
 
 ## Plans
 
@@ -21,8 +21,8 @@ are not counted. An installation of the apps that does not connect to our servic
 - **The team's shared workspace**: members, roles and access levels, the shared board of tasks, the organization's
   administrator agent, and one view of what every agent did, used and cost.
 - **PassionCode Cloud**: the workspace, its memory and its agents hosted for the organization ([Cloud and data](CLOUD.md)).
-- **The agent architect**: design, review and improvement of your agents against the part of our brains we share with
-  customers, within the plan's monthly quota.
+- **Design and reviews**: design and improvement of your agents, with an internal design review and a review by an
+  independent model, against the part of our brains we share with customers, within the plan's monthly quota.
 - **The organization's brain**: its data room, project and process knowledge, built and kept current for it.
 - **Presets by product** (mobile app, agent, dashboard, marketing, SEO, content factory), each an add-on that opens a
   build area: its templates, its knowledge area and its updates.
@@ -41,11 +41,17 @@ are not counted. An installation of the apps that does not connect to our servic
   without a plan, and an organization has it through its subscription.
 - It does not promise a business result; agents assist, people decide.
 
+## Agent operations
+
+Agent operations, meaning work our agents deliver for your organization beyond what a payment gives above, are not
+part of any plan. They are provided under a separate order that names the work, the acceptance criteria and the price
+per accepted result. A result your organization rejects is not billed.
+
 ## Quotas and overuse
 
-Each plan carries a monthly quota of architect consults, agent reviews and designs, and a compute allowance. Use
-above the quota is billed as overuse from prepaid packs, at the rates shown when the plan opens; overuse is capped so
-that no amount of payment buys an export of the brains. Unused quota does not roll over.
+Each plan carries a monthly quota of internal design reviews, reviews by an independent model and designs, and a
+compute allowance. Use above the quota is billed as overuse from prepaid packs, at the rates shown when the plan
+opens; overuse is capped so that no amount of payment buys an export of the brains. Unused quota does not roll over.
 
 ## Billing
 
@@ -60,8 +66,8 @@ that no amount of payment buys an export of the brains. Unused quota does not ro
 
 - A plan renews at the end of each period until cancelled. Cancel at any time in the workspace's billing settings or
   at commercial@passioncode.ai; it ends at the end of the paid period.
-- On cancellation the architect, updates and quota stop. A preset bought as a one-time purchase keeps working in the
-  version you bought. Your developments stay yours. A cancelled plan falls back to Personal.
+- On cancellation the design reviews, updates and quota stop. A preset bought as a one-time purchase keeps working
+  in the version you bought. Your developments stay yours. A cancelled plan falls back to Personal.
 - When we end the service, or remove something you pay for and you cancel because of it, we refund the unused part
   of the period you prepaid, pro rata by days, on monthly and yearly plans alike.
 - **Consumers in the EU** may withdraw from a paid plan within 14 days of buying it. If you ask for the service to

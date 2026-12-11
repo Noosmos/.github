@@ -25,7 +25,7 @@ currently captures notes on Quest, with remote Fabric surfaces planned; **Okolos
 browser security from source, with no published installable release yet.
 
 Every product here is open source under AGPL-3.0: free for a person's own projects and for open-source projects.
-Organizations pay through the Organization subscription (the team workspace, PassionCode Cloud, the agent architect
+Organizations pay through the Organization subscription (the team workspace, PassionCode Cloud, internal design reviews
 and the brains, [plans](https://passioncode.ai/pricing/)) or a commercial license for white label and closed use
 ([passioncode.ai/business](https://passioncode.ai/business/)). Terms, privacy and licenses:
 [legal](https://github.com/passioncode-ai/.github/blob/main/legal/README.md). Released versions keep the license they shipped with:

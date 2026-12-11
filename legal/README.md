@@ -10,7 +10,7 @@ full text with its version at `passioncode.ai/legal/<document>/`, copied from he
 |---|---|---|
 | **A person** for their own projects | free | every app, on their own machines, with no limit of time or features: Fabric, Switchboard, Inbox, Dashboards, Observatory, the launcher ([Terms](TERMS.md#2a-using-the-apps)) |
 | **An open-source project** | free | the same apps, and the Organization subscription free of charge for the project's team through the [open-source program](OPEN-SOURCE-PROGRAM.md) |
-| **An organization** | paid, two ways | **1. The Organization subscription**, bought inside the product and billed to the organization: the team's shared workspace, PassionCode Cloud, the agent architect and the organization's brain, product presets, administration and support ([Subscription](SUBSCRIPTION.md), [Cloud](CLOUD.md)). **2. A commercial license**, bought from us directly: a white label, the products inside your own product, a service for others, OEM distribution ([Commercial license](COMMERCIAL-LICENSE.md)), through [passioncode.ai/business](https://passioncode.ai/business/) or commercial@passioncode.ai |
+| **An organization** | paid, two ways | **1. The Organization subscription**, bought inside the product and billed to the organization: the team's shared workspace, PassionCode Cloud, internal design reviews and the organization's brain, product presets, administration and support ([Subscription](SUBSCRIPTION.md), [Cloud](CLOUD.md)). **2. A commercial license**, bought from us directly: a white label, the products inside your own product, a service for others, OEM distribution ([Commercial license](COMMERCIAL-LICENSE.md)), through [passioncode.ai/business](https://passioncode.ai/business/) or commercial@passioncode.ai |
 
 Prices are published when each plan opens. Until then the plans read "Coming soon" and the commercial license is
 quoted on request.
@@ -34,7 +34,7 @@ quoted on request.
 |---|---|
 | [Terms of Service](TERMS.md) | using the website, the apps' connected features and PassionCode Cloud |
 | [Privacy Policy](PRIVACY.md) | what the apps and the cloud collect, why, where it is kept and your rights; the website's own notice is [passioncode.ai/privacy](https://passioncode.ai/privacy/) |
-| [Subscription and billing](SUBSCRIPTION.md) | plans, what a payment gives and what it does not, invoices, renewal, cancellation, refunds |
+| [Subscription and billing](SUBSCRIPTION.md) | plans, what a payment gives and what it does not, agent operations under a separate order, invoices, renewal, cancellation, refunds |
 | [Cloud and data](CLOUD.md) | where data lives, what syncs and what never leaves your machine, export, deletion, learning across organizations, the Training Opt-in |
 | [Commercial license](COMMERCIAL-LICENSE.md) | a white label, the products inside your own product, a service for others, OEM distribution |
 | [Client license](CLIENT-LICENSE.md) | the license for templates, presets and brain builds we deliver |

@@ -1,8 +1,8 @@
 # Open-source program
 
-Version 2026-12-04. Open-source projects use PassionCode.ai free of charge. The apps are free for a person's own use
+Version 2026-12-11. Open-source projects use PassionCode.ai free of charge. The apps are free for a person's own use
 already; this program also gives a project's team the **Organization subscription** at no cost: the shared
-workspace, the board, the agent architect and the cloud, within a quota sized for the project.
+workspace, the board, internal design reviews and the cloud, within a quota sized for the project.
 
 ## Who qualifies
 
