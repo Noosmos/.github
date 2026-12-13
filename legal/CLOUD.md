@@ -1,6 +1,6 @@
 # Cloud and data
 
-Version 2026-12-11. Part of the [Terms of Service](TERMS.md). Personal data is handled as the
+Version 2026-12-13. Part of the [Terms of Service](TERMS.md). Personal data is handled as the
 [Privacy Policy](PRIVACY.md) says.
 
 ## Local first
@@ -51,17 +51,17 @@ stay on our servers and are never published.
 
 ## Learning across organizations
 
-What makes our agents better for everyone is technical lessons: how an agent fails, which fix held, which pattern
-works. From your use we may keep such lessons only in anonymised form, stripped of your data, names, content and
-anything that identifies you, and reviewed before they enter our knowledge base. Your data is never shown to another
-customer. It is never used to train or fine-tune a model unless your organization gives a
-[Training Opt-in](#training-opt-in). You may opt out of contributing lessons on every plan, in the workspace's
-settings or by writing to us; opting out does not reduce your service.
+By default your work stays on your machines or your own cloud and trains nothing. Only with your paid, scoped and revocable opt-in do scrubbed records train the shared models, each with its provenance record; raw records are never passed on.
+
+That opt-in is the [Training Opt-in](#training-opt-in). Technical lessons from your use (how an agent fails, which
+fix held, which pattern works) enter our knowledge base only under it, in anonymised form, stripped of your data,
+names, content and anything that identifies you, and reviewed first. Your data is never shown to another customer,
+and saying no changes nothing in your plan or service.
 
 ## Training Opt-in
 
 A "Training Opt-in" is a separate agreement in which an organization lets PassionCode.ai use records of its work to
-train or fine-tune models. Without one, nothing of yours trains or fine-tunes a model. It is off by default: no plan
+train or fine-tune the shared models and to draw technical lessons for our knowledge base. Without one, nothing of yours trains or fine-tunes a model. It is off by default: no plan
 includes it, no setting or box is turned on or ticked in advance, and saying no changes nothing in your plan or
 service. Someone who can act for your organization signs it.
 
@@ -84,5 +84,6 @@ service. Someone who can act for your organization signs it.
 
 You can export your cloud data at any time. After a plan ends, the cloud data stays exportable for 30 days and is then
 deleted, together with its backups within a further 30 days, except what the law requires us to keep (invoices).
-Lessons already merged into our knowledge base in anonymised form stay, because nothing in them is yours to delete.
+Lessons merged into our knowledge base under a Training Opt-in stay in their anonymised form, as the
+[Training Opt-in](#training-opt-in) says for a model trained before a revocation.
 Data on your own machines is never touched.

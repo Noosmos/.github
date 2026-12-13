@@ -1,6 +1,6 @@
 # Terms of Service
 
-Version 2026-12-11. These terms apply when you use passioncode.ai, the PassionCode.ai apps and their connected features,
+Version 2026-12-13. These terms apply when you use passioncode.ai, the PassionCode.ai apps and their connected features,
 PassionCode Cloud or any plan described in [Subscription and billing](SUBSCRIPTION.md). Section 2a says on what terms
 you may use the apps. Our open projects keep the open-source license stated in each, and these terms do not take away
 any right that license gives you.
@@ -31,10 +31,9 @@ The apps are licensed, not sold. PassionCode.ai grants you a non-exclusive, non-
 use them on your own machines while you keep to these terms:
 
 - **A person** may use every app for their own projects, free of charge, with no limit of time or features.
-- **An organization** uses them by the [Organization subscription](SUBSCRIPTION.md), or under a
-  [commercial license](COMMERCIAL-LICENSE.md) for what a subscription does not cover. Until the Organization
-  subscription is on sale, an organization's members may use the apps as a person does. The team of an open-source
-  project gets the subscription free of charge through the [open-source program](OPEN-SOURCE-PROGRAM.md).
+- **An organization** uses them by a [subscription](SUBSCRIPTION.md#plans), by an offer written for it, or under a
+  [commercial license](COMMERCIAL-LICENSE.md) for what neither covers. Until subscriptions open in January 2027,
+  an organization's members may use the apps as a person does.
 
 Without a commercial license you do not modify, sell, rent, sublicense or redistribute the apps, offer them or a product built
 on them to others as a service or under your own brand, or remove our notices; and you do not reverse engineer or
@@ -68,8 +67,7 @@ These limits apply to the service; section 2a says what applies to the apps them
 
 What you and your agents put into the service or build with it stays yours: code, documents, data, your organization's
 brain, your modified templates and agents. You give us the rights we need to host, process, back up and show it to you
-and the people you allow, only to provide the service. How data is kept, synced, exported and deleted, and the one thing
-we learn from use by default (anonymised technical lessons, never your data, with a right to opt out), is in
+and the people you allow, only to provide the service. By default your work stays on your machines or your own cloud and trains nothing. Only with your paid, scoped and revocable opt-in do scrubbed records train the shared models, each with its provenance record; raw records are never passed on. How data is kept, synced, exported and deleted is in
 [Cloud and data](CLOUD.md).
 
 Your data is never used to train or fine-tune a model unless your organization gives a "Training Opt-in": a separate

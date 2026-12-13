@@ -1,8 +1,9 @@
 # Contributor License Agreement
 
-This agreement lets PassionCode.ai accept your contribution and keep offering the
-software under the GNU AGPL-3.0 and under separate commercial licenses.
-It is between you and Siarhei Sheleh (the "Maintainer").
+Fabric, its harness and its brains are proprietary; a license is given only by written agreement.
+This agreement lets Noosmos accept your contribution and use it under proprietary terms.
+It is between you and Noosmos (the "Maintainer"), meaning Noosmos, Inc. together with
+Siarhei Sheleh, who runs PassionCode.ai, and their successors and assigns.
 
 By opening a pull request or otherwise submitting a contribution to a PassionCode.ai
 repository, you agree to the
@@ -12,7 +13,7 @@ following for every contribution you submit:
    non-exclusive, royalty-free, irrevocable license to reproduce, prepare derivative
    works of, publicly display, publicly perform, sublicense and distribute your
    contribution and such derivative works, under any license terms, including
-   commercial terms.
+   proprietary and commercial terms.
 2. **Patent license.** You grant the Maintainer, and everyone who receives the
    software from the Maintainer, a perpetual, worldwide, non-exclusive, royalty-free,
    irrevocable patent license to make, use, sell, offer for sale, import and otherwise
