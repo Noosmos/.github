@@ -1,20 +1,16 @@
 # Subscription and billing
 
-Version 2026-12-11. Part of the [Terms of Service](TERMS.md).
+Version 2026-12-13. Part of the [Terms of Service](TERMS.md).
 
 ## Plans
 
-| Plan | For | Price |
-|---|---|---|
-| **Personal** | one person, for their own projects, on their own machines | free, for good |
-| **Open source** | the team of an open-source project ([program](OPEN-SOURCE-PROGRAM.md)) | free |
-| **Personal Cloud** | one person who wants their workspace and memory in our cloud | coming soon |
-| **Organization** | a company or team: one subscription billed to the organization, priced per workspace | coming soon |
-| **Enterprise** | an organization that needs its own cloud, a service level, onboarding and integration | on request |
-| **Commercial license** | a white label, the products inside your own product, a service for others, OEM or reseller distribution ([license](COMMERCIAL-LICENSE.md)) | on request |
+Two ways to pay. A subscription for model tokens: a plan per project plus the model usage its agents consume, self-serve, from launch in January 2027. Service firms: billed per accepted result under an offer written for them, after a free one-week assessment.
 
-A **workspace** is one named person with their agent team, connected to PassionCode.ai in the billing month. Agents
-are not counted. An installation of the apps that does not connect to our service is not a workspace.
+A person's own projects on their own machines need no plan: the apps are free for them, with no limit of time or
+features ([Terms of Service](TERMS.md#2a-using-the-apps)). An organization that needs its own cloud, a written
+service level, onboarding or integration agrees them in its order. A white label, the products inside your own
+product, a service for others, OEM or reseller distribution need a [commercial license](COMMERCIAL-LICENSE.md),
+quoted on request.
 
 ## What a payment gives
 
@@ -27,7 +23,7 @@ are not counted. An installation of the apps that does not connect to our servic
 - **Presets by product** (mobile app, agent, dashboard, marketing, SEO, content factory), each an add-on that opens a
   build area: its templates, its knowledge area and its updates.
 - **Updates**: what our agents learn reaches your templates and agents with each release.
-- **Administration and support**, and on Enterprise a written service level.
+- **Administration and support**, and a written service level where your order sets one.
 
 ## What a payment does not give
 
@@ -43,21 +39,23 @@ are not counted. An installation of the apps that does not connect to our servic
 
 ## Agent operations
 
-Agent operations, meaning work our agents deliver for your organization beyond what a payment gives above, are not
-part of any plan. They are provided under a separate order that names the work, the acceptance criteria and the price
-per accepted result. A result your organization rejects is not billed.
+Agent operations, meaning work our agents deliver for a service firm or for any organization beyond what a
+subscription gives, are not part of any plan. They are billed per accepted result under an offer written for the
+customer, after a free one-week assessment. The offer names the work, the acceptance criteria and the price per
+accepted result. A result you reject is not billed.
 
 ## Quotas and overuse
 
 Each plan carries a monthly quota of internal design reviews, reviews by an independent model and designs, and a
-compute allowance. Use above the quota is billed as overuse from prepaid packs, at the rates shown when the plan
-opens; overuse is capped so that no amount of payment buys an export of the brains. Unused quota does not roll over.
+compute allowance. Use above the quota is billed as overuse from prepaid packs, at the rates the product shows before
+you buy; overuse is capped so that no amount of payment buys an export of the brains. Unused quota does not roll over.
 
 ## Billing
 
-- Billed to the organization, monthly or yearly in advance, by card or by bank transfer on invoice. Prices exclude
+- The plan per project is billed monthly or yearly in advance and model usage for what your agents consumed, by
+  card or by bank transfer on invoice. Prices exclude
   VAT and similar taxes, which are added where the law requires.
-- Adding a workspace, a project or a preset mid-period is charged pro rata; removing one takes effect at the next
+- Adding a project or a preset mid-period is charged pro rata; removing one takes effect at the next
   period.
 - A failed payment is retried for 14 days; after that, paid features pause until it is settled. Your data is kept
   (see [Cloud and data](CLOUD.md#cancellation-and-deletion)).

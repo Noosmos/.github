@@ -1,6 +1,6 @@
 # PassionCode.ai: licensing and legal
 
-Version 2026-12-11. This folder is the one source of PassionCode.ai's license and service terms. The website
+Version 2026-12-13. This folder is the one source of PassionCode.ai's license and service terms. The website
 ([passioncode.ai/legal](https://passioncode.ai/legal/)) shows the same documents in plain words and publishes each
 full text with its version at `passioncode.ai/legal/<document>/`, copied from here. Where a translation differs, the English text here prevails.
 
@@ -9,15 +9,15 @@ full text with its version at `passioncode.ai/legal/<document>/`, copied from he
 | Who | What it costs | What they get |
 |---|---|---|
 | **A person** for their own projects | free | every app, on their own machines, with no limit of time or features: Fabric, Switchboard, Inbox, Dashboards, Observatory, the launcher ([Terms](TERMS.md#2a-using-the-apps)) |
-| **An open-source project** | free | the same apps, and the Organization subscription free of charge for the project's team through the [open-source program](OPEN-SOURCE-PROGRAM.md) |
-| **An organization** | paid, two ways | **1. The Organization subscription**, bought inside the product and billed to the organization: the team's shared workspace, PassionCode Cloud, internal design reviews and the organization's brain, product presets, administration and support ([Subscription](SUBSCRIPTION.md), [Cloud](CLOUD.md)). **2. A commercial license**, bought from us directly: a white label, the products inside your own product, a service for others, OEM distribution ([Commercial license](COMMERCIAL-LICENSE.md)), through [passioncode.ai/business](https://passioncode.ai/business/) or commercial@passioncode.ai |
+| **A subscriber**, a person or an organization | a plan per project plus the model usage its agents consume, self-serve, from launch in January 2027 | the team's shared workspace, PassionCode Cloud, internal design reviews and the organization's brain, product presets, administration and support ([Subscription](SUBSCRIPTION.md), [Cloud](CLOUD.md)) |
+| **A service firm** | per accepted result, under an offer written for it, after a free one-week assessment | the work our agents deliver, against the acceptance criteria the offer names ([Subscription](SUBSCRIPTION.md#agent-operations)) |
+| **A white label, embedding, a service for others, OEM** | a commercial license, bought from us directly | the rights the agreement names ([Commercial license](COMMERCIAL-LICENSE.md)), through [passioncode.ai/business](https://passioncode.ai/business/) or commercial@passioncode.ai |
 
-Prices are published when each plan opens. Until then the plans read "Coming soon" and the commercial license is
-quoted on request.
+Two ways to pay. A subscription for model tokens: a plan per project plus the model usage its agents consume, self-serve, from launch in January 2027. Service firms: billed per accepted result under an offer written for them, after a free one-week assessment. The commercial license is quoted on request.
 
 ## What is open and what is ours
 
-- **Licensed for use: the apps.** The apps above are licensed, not sold: free for a person, and for an organization
+- **Licensed for use: the apps.** Fabric, its harness and its brains are proprietary; a license is given only by written agreement. The apps above are licensed, not sold: free for a person, and for an organization
   by subscription or a commercial license. Our agent skills and other open projects stay open source under the
   license stated in each. Okolos, our browser security product, is one of them: open source under the GNU AGPL-3.0
   only, or under a commercial license for use the AGPL does not allow
@@ -42,8 +42,8 @@ quoted on request.
 | [Commercial license](COMMERCIAL-LICENSE.md) | a white label, the products inside your own product, a service for others, OEM distribution |
 | [Client license](CLIENT-LICENSE.md) | the license for templates, presets and brain builds we deliver |
 | [Trademarks](TRADEMARKS.md) | how the PassionCode.ai, Fabric and product names and logos may be used |
-| [Open-source program](OPEN-SOURCE-PROGRAM.md) | the free Organization subscription for open-source projects |
-| [Contributor License Agreement](../CLA.md) | what a contribution to our open projects grants |
+| [Open-source program](OPEN-SOURCE-PROGRAM.md) | closed; licenses for organizations are in the commercial license |
+| [Contributor License Agreement](../CLA.md) | what a contribution to our repositories grants |
 
 ## Contact
 

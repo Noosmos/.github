@@ -1,8 +1,8 @@
 # Commercial license
 
-Version 2026-12-11. PassionCode.ai's products (Fabric, Switchboard, Inbox, Dashboards, Observatory and the launcher) are licensed
-for use: free for a person under the [Terms of Service](TERMS.md#2a-using-the-apps), and for an organization by the
-[Organization subscription](SUBSCRIPTION.md) or under this commercial license. This page says when you need the
+Version 2026-12-13. PassionCode.ai's products (Fabric, Switchboard, Inbox, Dashboards, Observatory and the launcher) are proprietary
+and licensed for use: free for a person under the [Terms of Service](TERMS.md#2a-using-the-apps), and for an
+organization by a [subscription](SUBSCRIPTION.md#plans), an offer written for it, or this commercial license. This page says when you need the
 commercial license and what it gives. The license itself is the agreement we sign with you.
 
 Okolos, our browser security product, is open source under the GNU AGPL-3.0 only. This commercial license also
@@ -12,8 +12,7 @@ as a hosted service without publishing its source.
 ## You do not need it when
 
 - you use the products for your own projects, as a person;
-- your organization uses them within its Organization subscription;
-- the team of your open-source project uses them through the [open-source program](OPEN-SOURCE-PROGRAM.md).
+- your organization uses them within its subscription or the offer written for it.
 
 ## You need it when
 
@@ -31,7 +30,7 @@ as a hosted service without publishing its source.
   versions, entity and term it names;
 - for white label: the right to remove our names and logos and use your own, and optionally a build signed for you;
 - updates for the term, and support with a response time the agreement sets;
-- optionally, the Organization subscription and brain integration in the same agreement.
+- optionally, a subscription and brain integration in the same agreement.
 
 ## What it does not give
 
@@ -47,4 +46,4 @@ Tell us what you want to build at **[passioncode.ai/business](https://passioncod
 may receive it free of charge for those agents while they run there.
 
 A version of a product released before 2026-12-04 under another license keeps that license for the copies made under
-it. Contributions to our open projects are accepted under the [CLA](../CLA.md).
+it. Contributions are accepted under the [CLA](../CLA.md).

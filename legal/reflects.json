@@ -1,6 +1,6 @@
 {
  "schema": "sync-reflects/1",
- "what": "The versions of the business model and the narrative spine that the legal texts in this folder (TERMS, CLOUD, PRIVACY, CLIENT-LICENSE, version 2026-12-11) reflect. Read by the organization's daily sync drift check (track RM-47); change it in the same commit as the text that absorbs a newer version.",
+ "what": "The versions of the business model and the narrative spine that the legal texts in this folder (TERMS, CLOUD, PRIVACY, CLIENT-LICENSE, version 2026-12-13) reflect. Read by the organization's daily sync drift check (track RM-47); change it in the same commit as the text that absorbs a newer version.",
  "reflects": {
   "business-model": "2026-12-10.1",
   "narrative-spine": "1.1"
