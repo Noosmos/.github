@@ -22,7 +22,7 @@ agents, and every agent and tool sits inside Fabric.
 **[Noosmos/get-fabric](https://github.com/Noosmos/get-fabric)** is Fabric's front door: what Fabric is, a short video,
 how to install it on macOS, Windows and Linux, how to connect your coding agent over MCP and your first steps.
 
-[![Watch: Fabric in 70 seconds](https://raw.githubusercontent.com/Noosmos/get-fabric/main/media/fabric-video-poster.jpg)](https://github.com/Noosmos/get-fabric/blob/main/media/fabric-onboarding.mp4)
+[![Watch: Fabric in 70 seconds](https://raw.githubusercontent.com/Noosmos/get-fabric/main/media/fabric-video-poster.jpg)](https://github.com/Noosmos/get-fabric#watch-fabric-in-70-seconds)
 
 Fabric introduces itself in 70 seconds: English voice, Russian subtitles on screen. Its voice is synthetic and recorded
 in advance.
